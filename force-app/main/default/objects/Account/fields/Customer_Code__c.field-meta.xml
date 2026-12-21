@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Code__c</fullName>
+    <caseSensitive>false</caseSensitive>
+    <description>External identifier for QuickDeal customer records (e.g. C001 to C004).</description>
+    <externalId>true</externalId>
+    <label>Customer Code</label>
+    <length>10</length>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>
