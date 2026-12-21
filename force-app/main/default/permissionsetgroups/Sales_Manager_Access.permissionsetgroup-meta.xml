@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Sales Manager bundle: Order_Entry + Order_Approver + dedicated Sales_Manager_Access_Muted (removes Delete on Order__c while keeping Discount_Percent__c editable). Uses flat membership since PSGs cannot be nested.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Sales Manager Access</label>
+    <mutingPermissionSets>Sales_Manager_Access_Muted</mutingPermissionSets>
+    <permissionSets>Order_Approver</permissionSets>
+    <permissionSets>Order_Entry</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>
