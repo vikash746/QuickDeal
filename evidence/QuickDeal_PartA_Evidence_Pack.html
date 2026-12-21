@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>QuickDeal Part A - Evidence Pack</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1b263b; font-size: 10pt; line-height: 1.4; }
+  .cover { border-top: 6px solid #0b3954; border-bottom: 3px solid #d4a017; padding: 18px 0; margin-bottom: 18px; }
+  h1 { color: #0b3954; margin: 0 0 6px; font-size: 20pt; }
+  h2 { color: #0b3954; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-top: 20px; font-size: 13pt; }
+  .meta { color: #475569; font-size: 9.5pt; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 8.8pt; }
+  th, td { border: 1px solid #cbd5e1; padding: 5px 7px; text-align: left; }
+  th { background: #0b3954; color: #fff; }
+  .card { border: 1px solid #cbd5e1; border-radius: 6px; padding: 10px; margin-bottom: 12px; page-break-inside: avoid; }
+  .card.pending { background: #f8fafc; border-style: dashed; }
+  .card-head { font-size: 9pt; margin-bottom: 6px; color: #334155; }
+  .card img { max-width: 100%; height: auto; border: 1px solid #e2e8f0; display: block; margin: 6px 0; }
+  .placeholder { background: #fff7ed; border: 1px dashed #d97706; color: #92400e; padding: 20px; text-align: center; font-size: 9pt; margin: 6px 0; border-radius: 4px; }
+  .caption { font-size: 8.8pt; color: #1e293b; margin-top: 4px; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 7.5pt; font-weight: bold; }
+  .badge.ok { background: #dcfce7; color: #166534; }
+  .badge.warn { background: #fef3c7; color: #92400e; }
+  .callout { background: #eff6ff; border-left: 4px solid #1d4ed8; padding: 8px 12px; font-size: 9pt; margin: 12px 0; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <h1>QuickDeal Electronics &mdash; Part A Evidence Pack</h1>
+    <div class="meta">
+      Sales Order &amp; Inventory Management System (Salesforce Developer Edition &bull; API 68.0)<br/>
+      Org: <strong>QuickDeal</strong> (<code>00DgK00000hpzezUAA</code>) &bull; Generated: 2026-12-21 13:03<br/>
+      Screenshots Captured: <strong>0 / 29</strong> &bull; Pending UI Capture: <strong>29</strong>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Integrity Notice:</strong> No screenshots have been fabricated. Any slot marked <strong>PENDING</strong> indicates an authenticated Salesforce Lightning UI screenshot that must be captured in a browser, saved to the listed path, and re-compiled by running <code>scripts/build_evidence_pack.ps1</code>.
+  </div>
+
+  <h2>1. Verified Assessment Summary (A1&ndash;A12)</h2>
+  <table>
+    <tr><th>Section</th><th>Deliverable</th><th>Status</th><th>Key Verified Evidence</th></tr>
+    <tr><td>A1</td><td>Data Model &amp; Relationships</td><td>Completed</td><td>Account.Customer_Code__c, Product__c, Order__c, Order_Item__c, roll-ups</td></tr>
+    <tr><td>A2</td><td>Data Management</td><td>Completed</td><td>4/6/6/11 rows imported (0 errors); Gross &#8377;484,500; Non-cancelled Net &#8377;403,550</td></tr>
+    <tr><td>A3</td><td>Formulas &amp; Validation Rules</td><td>Completed</td><td>4 formulas verified on sample orders; 3 rules (8/8 rollback tests passed)</td></tr>
+    <tr><td>A4</td><td>Security &amp; Access Management</td><td>Completed</td><td>Roles, 3 users, muting on both PSGs, OWD Private, sharing rule, manual share ORD-1005</td></tr>
+    <tr><td>A5</td><td>Page Layouts &amp; Record Types</td><td>Completed</td><td>Standard_Order (5 statuses), Bulk_Order (4 statuses), 2 layouts, compact layout, 3 tabs</td></tr>
+    <tr><td>A6</td><td>Flows &amp; Approval Process</td><td>Completed</td><td>3 Active Flows, Cancel_Order action, High_Value_Order_Approval verified live</td></tr>
+    <tr><td>A7 &amp; A8</td><td>Apex Trigger, Handler &amp; Tests</td><td>Completed</td><td>Run <code>707gK00001FuaCz</code>: 10/10 passed, 92% org-wide (Trigger 100%, Handler 90.7%)</td></tr>
+    <tr><td>A9</td><td>SOQL, SOSL &amp; GraphQL</td><td>Completed</td><td>All 5 queries matched expected outputs; GraphQL note in implementation guide</td></tr>
+    <tr><td>A10</td><td>Reports, Dashboard &amp; Sales Cloud</td><td>Completed</td><td>5 reports, dynamic dashboard, Opp &#8377;650,000, Campaign <code>701gK000023ucsfQAA</code></td></tr>
+    <tr><td>A11</td><td>Lightning Page &amp; LWC</td><td>Completed</td><td><code>Order_Record_Page</code> activated as Org Default (LARGE); <code>orderSummary</code> verified on ORD-1001 &amp; ORD-1004</td></tr>
+    <tr><td>A12</td><td>Deployment &amp; ADLC Docs</td><td>Partial</td><td>Local Git initialized with clean commits; push &amp; UI screenshot PDF pending</td></tr>
+  </table>
+
+  <h2>2. Live Order Summary Controller Verification (ORD-1001 &amp; ORD-1004)</h2>
+  <table>
+    <tr><th>Order</th><th>Priority</th><th>Items</th><th>Gross</th><th>Discount</th><th>Net</th><th>Status</th><th>Cancel Reason</th></tr>
+    <tr><td>ORD-1001</td><td>High Value</td><td>2</td><td>134,000.00</td><td>5.00%</td><td>127,300.00</td><td>Shipped</td><td><em>(blank / hidden on page)</em></td></tr>
+    <tr><td>ORD-1004</td><td>Standard</td><td>1</td><td>50,000.00</td><td>0.00%</td><td>50,000.00</td><td>Cancelled</td><td>Customer postponed purchase</td></tr>
+  </table>
+
+  <h2>3. Required UI Screenshots (29 Slots)</h2>
+  <div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A1_01</strong> &middot; evidence/A1/A1_01_Schema_Builder.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Requires authenticated Salesforce UI login</small></div>
+  <div class="caption">Complete Schema Builder model showing Account, Product__c, Order__c, Order_Item__c and relationships</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A1_02</strong> &middot; evidence/A1/A1_02_ORD1001_Rollups.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Requires authenticated Salesforce UI login</small></div>
+  <div class="caption">ORD-1001 showing Total_Amount__c = 134,000, Item_Count__c = 2, and 2 related items</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A2_01</strong> &middot; evidence/A2/A2_01_Import_Success_Files.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Success CSVs exist in data/import-results/</small></div>
+  <div class="caption">Four Salesforce Bulk API success CSVs saved under data/import-results/ (0 error rows)</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A2_02</strong> &middot; evidence/A2/A2_02_Record_Counts.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via SOQL; UI screenshot pending</small></div>
+  <div class="caption">Record counts verified: 4 Accounts, 6 Products, 6 Orders, 11 Order Items</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A3_01</strong> &middot; evidence/A3/A3_01_Formula_Fields_Orders.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via SOQL; UI screenshot pending</small></div>
+  <div class="caption">ORD-1001, ORD-1002, ORD-1003, and ORD-1005 showing Net Amount, Priority Label, Days Open, Account Industry</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A3_02</strong> &middot; evidence/A3/A3_02_Discount_Validation_Error.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via Apex rollback; UI screenshot pending</small></div>
+  <div class="caption">Save blocked for Discount_Percent__c = 35 with error message</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A3_03</strong> &middot; evidence/A3/A3_03_Cancel_Reason_Validation_Error.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via Apex rollback; UI screenshot pending</small></div>
+  <div class="caption">Save blocked when Status = Cancelled and Cancel_Reason__c is blank</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A3_04</strong> &middot; evidence/A3/A3_04_Item_Qty_Validation_Error.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via Apex rollback; UI screenshot pending</small></div>
+  <div class="caption">Save blocked for Order_Item__c Quantity__c = 0</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A4_01</strong> &middot; evidence/A4/A4_01_Role_Hierarchy.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified live in org; UI screenshot pending</small></div>
+  <div class="caption">Role hierarchy showing Sales Manager &gt; Sales Rep and separate Warehouse branch</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A4_02</strong> &middot; evidence/A4/A4_02_Meera_Discount_ReadOnly_NoDelete.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via perms/UserRecordAccess; UI screenshot pending</small></div>
+  <div class="caption">Logged in as Meera: Discount_Percent__c read-only and Delete hidden (muted)</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A4_03</strong> &middot; evidence/A4/A4_03_Karthik_Edit_Discount.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via perms/UserRecordAccess; UI screenshot pending</small></div>
+  <div class="caption">Logged in as Karthik: editing Meera&#39;s order Discount % (Role Hierarchy + Order_Approver)</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A4_04</strong> &middot; evidence/A4/A4_04_Ravi_Orders_List.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via UserRecordAccess/Order__Share; UI screenshot pending</small></div>
+  <div class="caption">Logged in as Ravi: Approved orders (sharing rule) plus ORD-1005 (manual share, read-only)</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A5_01</strong> &middot; evidence/A5/A5_01_Bulk_Order_Layout.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">New Bulk Order showing 4 Status values (no Cancelled) and Bulk Handling section</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A5_02</strong> &middot; evidence/A5/A5_02_Standard_Order_Layout.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">New Standard Order showing 5 Status values and no Bulk Handling section</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A5_03</strong> &middot; evidence/A5/A5_03_Compact_Layout.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">Highlights panel showing Order Number, Account, Status, Net Amount, and Priority Label</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A6_01</strong> &middot; evidence/A6/A6_01_Flows_List.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed &amp; Active; UI screenshot pending</small></div>
+  <div class="caption">Active Flows: Create Follow-up Task, Order - Submitted Follow-up, Cancel Order</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A6_02</strong> &middot; evidence/A6/A6_02_Approval_Process.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified live; UI screenshot pending</small></div>
+  <div class="caption">High Value Order Approval active configuration and approval history</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A6_03</strong> &middot; evidence/A6/A6_03_Cancel_Order_Screen_Flow.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed &amp; Active; UI screenshot pending</small></div>
+  <div class="caption">Cancel Order screen flow showing required reason validation and confirmation message</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A7_01</strong> &middot; evidence/A7/A7_01_OrderTrigger_And_Handler.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; screenshot pending</small></div>
+  <div class="caption">OrderTrigger and bulkified OrderTriggerHandler in VS Code or Setup</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A8_01</strong> &middot; evidence/A8/A8_01_Apex_Test_Coverage.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via CLI; UI screenshot pending</small></div>
+  <div class="caption">Apex test run 707gK00001FuaCz: 10/10 passed, 92% org-wide coverage</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A9_01</strong> &middot; evidence/A9/A9_01_SOQL_SOSL_Results.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified via CLI; UI screenshot pending</small></div>
+  <div class="caption">Developer Console results for all 5 SOQL and SOSL queries</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A10_01</strong> &middot; evidence/A10/A10_01_High_Value_Orders_Report.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">Tabular report High Value Orders showing ORD-1001 and ORD-1003</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A10_02</strong> &middot; evidence/A10/A10_02_Orders_by_Status_Report.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">Summary report Orders by Status with donut chart</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A10_03</strong> &middot; evidence/A10/A10_03_Industry_by_Status_Matrix.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">Matrix report Industry by Status showing record counts</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A10_04</strong> &middot; evidence/A10/A10_04_QuickDeal_Dashboard.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Deployed; UI screenshot pending</small></div>
+  <div class="caption">QuickDeal Sales Overview dynamic dashboard (Metric 403,550, Donut, Bar, Table)</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A10_05</strong> &middot; evidence/A10/A10_05_Sales_Cloud_Opp_650000.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Verified live; UI screenshot pending</small></div>
+  <div class="caption">Opportunity Zenith Logistics - Laptop Refresh (650,000, Prospecting) and Campaign Nov Tech Refresh</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A11_01</strong> &middot; evidence/A11/A11_01_Order_Summary_LWC_ORD1001.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Page activated &amp; controller verified; UI screenshot pending</small></div>
+  <div class="caption">ORD-1001 on activated Order Record Page: orderSummary LWC card and Cancel_Reason__c hidden</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A11_02</strong> &middot; evidence/A11/A11_02_Dynamic_Form_Cancel_Reason_ORD1004.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Page activated &amp; controller verified; UI screenshot pending</small></div>
+  <div class="caption">ORD-1004 on activated Order Record Page: Cancel_Reason__c visible with Customer postponed purchase</div>
+</div>
+<div class="card pending">
+  <div class="card-head"><span class="badge warn">PENDING</span> <strong>A12_01</strong> &middot; evidence/A12/A12_01_CLI_Deploy_Output.png</div>
+  <div class="placeholder">UI Screenshot Pending Capture from Authenticated Salesforce Org<br/><small>Git commits exist; screenshot pending</small></div>
+  <div class="caption">Salesforce CLI deployment output and local Git commit history</div>
+</div>
+
+</body>
+</html>
