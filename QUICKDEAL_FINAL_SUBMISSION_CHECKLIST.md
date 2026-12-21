@@ -10,7 +10,7 @@
   - [x] A12 Change Sets vs CLI vs Copado comparison
   - [x] A12 AI-assisted development log (4 ADLC stages)
 - [x] **Live org verification & test report:** `QUICKDEAL_TEST_RESULTS.md` + `QUICKDEAL_DEPLOYMENT_LOG.md`.
-- [ ] **A10 Campaign (`Nov Tech Refresh`):** Enable **Marketing User** on admin user, create Campaign `Nov Tech Refresh`, and add `Kavya Rao` as Campaign Member.
+- [x] **A10 Campaign (`Nov Tech Refresh`):** Created & verified (`701gK000023ucsfQAA`, `IsActive=true`, `Status=In Progress`) with `Kavya Rao` (`00vgK00000Qh7iPQAR`, `Status=Sent`).
 - [ ] **A11 Page Activation:** Activate `Order Record Page` in Lightning App Builder as Org Default for `Order__c`.
 - [x] **Local Git repository (`main`):** Initialized with `.gitignore` preserved and structured commits for A1–A12 metadata, data, and documentation (no remote configured or pushed).
 - [ ] **GitHub remote push & second org deploy:** Push to GitHub remote when ready and attach second-org deployment output if required.

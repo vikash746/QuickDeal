@@ -81,4 +81,4 @@ All tests executed live against `QuickDeal` (`00DgK00000hpzezUAA`, API v68.0). S
 | Standard `Product2` + Standard Price Book | `Laptop Pro 14` @ ₹65,000 | `01tgK00000GlPJVQA3` / `01ugK000007e697QAA` | **PASS** |
 | Lead conversion → Account, Contact, Opp | `Zenith Logistics`, `Kavya Rao`, `Zenith Logistics - Laptop Refresh` | `LEAD_CONVERT_SUCCESS=true` | **PASS** |
 | Opportunity Line Item (`10 × 65,000`) | Amount = `650,000`, Stage = `Prospecting` | `AMOUNT=650000.00`, `STAGE=Prospecting` | **PASS** |
-| Campaign `Nov Tech Refresh` + Campaign Member | Active campaign with Kavya Rao | Blocked: admin user has `UserPermissionsMarketingUser = false` | **MANUAL** |
+| Campaign `Nov Tech Refresh` + Campaign Member | Active campaign (`In Progress`) with Kavya Rao (`Sent`) | `Campaign` `701gK000023ucsfQAA` (`IsActive=true`, `Status=In Progress`, `NumberOfContacts=1`), `CampaignMember` `00vgK00000Qh7iPQAR` (`Status=Sent`, `Kavya Rao` - `Zenith Logistics`) | **PASS** |
