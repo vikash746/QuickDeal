@@ -1,0 +1,9 @@
+A High Value QuickDeal sales order requires your approval.
+
+Order Number: {!Order__c.Name}
+Account: {!Order__c.Account__c}
+Status: {!Order__c.Status__c}
+Net Amount: {!Order__c.Net_Amount__c}
+Priority: {!Order__c.Priority_Label__c}
+
+Please review and approve or reject this order in Salesforce.

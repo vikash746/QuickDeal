@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <alerts>
+        <fullName>High_Value_Order_Approval_Alert</fullName>
+        <description>Notifies Sales Manager when a High Value order requires approval (A6).</description>
+        <protected>false</protected>
+        <recipients>
+            <recipient>karthik.quickdeal.00dgk00000hpzezuaa@quickdeal.example</recipient>
+            <type>user</type>
+        </recipients>
+        <senderType>CurrentUser</senderType>
+        <template>QuickDeal_Templates/High_Value_Order_Approval_Email</template>
+    </alerts>
+    <fieldUpdates>
+        <fullName>Set_Order_Status_Approved</fullName>
+        <description>Sets Order Status to Approved upon final approval (A6).</description>
+        <field>Status__c</field>
+        <literalValue>Approved</literalValue>
+        <name>Set Order Status Approved</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+    <fieldUpdates>
+        <fullName>Set_Order_Status_Draft</fullName>
+        <description>Resets Order Status to Draft upon rejection (A6).</description>
+        <field>Status__c</field>
+        <literalValue>Draft</literalValue>
+        <name>Set Order Status Draft</name>
+        <notifyAssignee>false</notifyAssignee>
+        <operation>Literal</operation>
+        <protected>false</protected>
+        <reevaluateOnChange>false</reevaluateOnChange>
+    </fieldUpdates>
+</Workflow>
