@@ -1,0 +1,7 @@
+"sf__Id","sf__Created",Order_Ref__c,Account__r.Customer_Code__c,Order_Date__c,Status__c,Discount_Percent__c,Cancel_Reason__c
+"a08gK00001613eDQAQ","true","ORD-1001","C001","2026-11-03","Shipped","5.0",""
+"a08gK00001613eEQAQ","true","ORD-1002","C002","2026-11-05","Submitted","0.0",""
+"a08gK00001613eFQAQ","true","ORD-1003","C003","2026-11-10","Shipped","10.0",""
+"a08gK00001613eGQAQ","true","ORD-1004","C001","2026-11-12","Cancelled","0.0","Customer postponed purchase"
+"a08gK00001613eHQAQ","true","ORD-1005","C004","2026-11-15","Submitted","5.0",""
+"a08gK00001613eIQAQ","true","ORD-1006","C002","2026-11-18","Shipped","15.0",""

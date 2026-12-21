@@ -1,0 +1,7 @@
+Order_Ref__c,Account__r:Customer_Code__c,Order_Date__c,Status__c,Discount_Percent__c,Cancel_Reason__c
+ORD-1001,C001,2026-11-03,Shipped,5,
+ORD-1002,C002,2026-11-05,Submitted,0,
+ORD-1003,C003,2026-11-10,Shipped,10,
+ORD-1004,C001,2026-11-12,Cancelled,0,Customer postponed purchase
+ORD-1005,C004,2026-11-15,Submitted,5,
+ORD-1006,C002,2026-11-18,Shipped,15,
