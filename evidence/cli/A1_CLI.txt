@@ -1,0 +1,23 @@
+# A1_CLI - ORD-1001 roll-up fields and its order items
+# Captured: 2026-12-21 15:36:13 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT Name, Total_Amount__c, Item_Count__c FROM Order__c WHERE Name = 'ORD-1001'";
+sf data query --target-org 'QuickDeal' --query "SELECT Order__r.Name, Product__r.Name, Quantity__c, Unit_Price__c, Line_Total__c FROM Order_Item__c WHERE Order__r.Name = 'ORD-1001' ORDER BY Product__r.Name"
+
+Querying Data... done
+┌──────────┬─────────────────┬───────────────┐
+│ NAME     │ TOTAL_AMOUNT__C │ ITEM_COUNT__C │
+├──────────┼─────────────────┼───────────────┤
+│ ORD-1001 │ 134000          │ 2             │
+└──────────┴─────────────────┴───────────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌───────────────┬─────────────────┬─────────────┬───────────────┬───────────────┐
+│ ORDER__R.NAME │ PRODUCT__R.NAME │ QUANTITY__C │ UNIT_PRICE__C │ LINE_TOTAL__C │
+├───────────────┼─────────────────┼─────────────┼───────────────┼───────────────┤
+│ ORD-1001      │ Laptop Pro 14   │ 2           │ 65000         │ 130000        │
+│ ORD-1001      │ Wireless Mouse  │ 5           │ 800           │ 4000          │
+└───────────────┴─────────────────┴─────────────┴───────────────┴───────────────┘
+
+Total number of records retrieved: 2.

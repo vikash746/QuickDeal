@@ -1,0 +1,164 @@
+Captured 2026-12-21 10:23 UTC from org QuickDeal (read-only)
+### A2 Account count (QuickDeal customers)
+SOQL: SELECT COUNT(Id) n FROM Account WHERE Customer_Code__c != null
+Querying Data... done
+┌───┐
+│ N │
+├───┤
+│ 4 │
+└───┘
+
+Total number of records retrieved: 1.
+
+### A2 Product count
+SOQL: SELECT COUNT(Id) n FROM Product__c
+Querying Data... done
+┌───┐
+│ N │
+├───┤
+│ 6 │
+└───┘
+
+Total number of records retrieved: 1.
+
+### A2 Order count
+SOQL: SELECT COUNT(Id) n FROM Order__c
+Querying Data... done
+┌───┐
+│ N │
+├───┤
+│ 6 │
+└───┘
+
+Total number of records retrieved: 1.
+
+### A2 Order item count / units
+SOQL: SELECT COUNT(Id) n, SUM(Quantity__c) units FROM Order_Item__c
+Querying Data... done
+┌────┬───────┐
+│ N  │ UNITS │
+├────┼───────┤
+│ 11 │ 66    │
+└────┴───────┘
+
+Total number of records retrieved: 1.
+
+### A2 Gross all orders
+SOQL: SELECT SUM(Total_Amount__c) gross FROM Order__c
+Querying Data... done
+┌────────┐
+│ GROSS  │
+├────────┤
+│ 484500 │
+└────────┘
+
+Total number of records retrieved: 1.
+
+### A1/A3 Order formulas
+SOQL: SELECT Name, Total_Amount__c, Item_Count__c, Discount_Percent__c, Net_Amount__c, Priority_Label__c, Account_Industry__c, Days_Open__c FROM Order__c ORDER BY Name
+Querying Data... done
+┌──────────┬─────────────────┬───────────────┬─────────────────────┬───────────────┬───────────────────┬─────────────────────┬──────────────┐
+│ NAME     │ TOTAL_AMOUNT__C │ ITEM_COUNT__C │ DISCOUNT_PERCENT__C │ NET_AMOUNT__C │ PRIORITY_LABEL__C │ ACCOUNT_INDUSTRY__C │ DAYS_OPEN__C │
+├──────────┼─────────────────┼───────────────┼─────────────────────┼───────────────┼───────────────────┼─────────────────────┼──────────────┤
+│ ORD-1001 │ 134000          │ 2             │ 5                   │ 127300        │ High Value        │ IT Services         │ 48           │
+│ ORD-1002 │ 43000           │ 2             │ 0                   │ 43000         │ Standard          │ Retail              │ 46           │
+│ ORD-1003 │ 127500          │ 2             │ 10                  │ 114750        │ High Value        │ Healthcare          │ 41           │
+│ ORD-1004 │ 50000           │ 1             │ 0                   │ 50000         │ Standard          │ IT Services         │ 39           │
+│ ORD-1005 │ 80000           │ 2             │ 5                   │ 76000         │ Standard          │ Education           │ 36           │
+│ ORD-1006 │ 50000           │ 2             │ 15                  │ 42500         │ Standard          │ Retail              │ 33           │
+└──────────┴─────────────────┴───────────────┴─────────────────────┴───────────────┴───────────────────┴─────────────────────┴──────────────┘
+
+Total number of records retrieved: 6.
+
+### A9-1 High value
+SOQL: SELECT Name, Net_Amount__c FROM Order__c WHERE Net_Amount__c >= 100000 ORDER BY Name
+Querying Data... done
+┌──────────┬───────────────┐
+│ NAME     │ NET_AMOUNT__C │
+├──────────┼───────────────┤
+│ ORD-1001 │ 127300        │
+│ ORD-1003 │ 114750        │
+└──────────┴───────────────┘
+
+Total number of records retrieved: 2.
+
+### A9-2 Parent-to-child
+SOQL: SELECT Name, (SELECT Name FROM Orders__r ORDER BY Name) FROM Account WHERE Customer_Code__c != null ORDER BY Name
+Querying Data... done
+┌───────────────────┬────────────────┐
+│ NAME              │ ORDERS__R.NAME │
+├───────────────────┼────────────────┤
+│ Apex Solutions    │ ORD-1001       │
+│                   │ ORD-1004       │
+│ BrightEdge Retail │ ORD-1002       │
+│                   │ ORD-1006       │
+│ Nova Healthcare   │ ORD-1003       │
+│ Orion Education   │ ORD-1005       │
+└───────────────────┴────────────────┘
+
+Total number of records retrieved: 4.
+
+### A9-3 Child-to-parent
+SOQL: SELECT Product__r.Name, Quantity__c, Order__r.Account__r.Name FROM Order_Item__c WHERE Order__r.Name = 'ORD-1005' ORDER BY Product__r.Name
+Querying Data... done
+┌─────────────────┬─────────────┬──────────────────────────┐
+│ PRODUCT__R.NAME │ QUANTITY__C │ ORDER__R.ACCOUNT__R.NAME │
+├─────────────────┼─────────────┼──────────────────────────┤
+│ Laptop Pro 14   │ 1           │ Orion Education          │
+│ USB-C Dock      │ 2           │ Orion Education          │
+└─────────────────┴─────────────┴──────────────────────────┘
+
+Total number of records retrieved: 2.
+
+### A9-4 Aggregate
+SOQL: SELECT Status__c, COUNT(Id) orders, SUM(Total_Amount__c) total FROM Order__c GROUP BY Status__c
+Querying Data... done
+┌───────────┬────────┬────────┐
+│ STATUS__C │ ORDERS │ TOTAL  │
+├───────────┼────────┼────────┤
+│ Submitted │ 2      │ 123000 │
+│ Cancelled │ 1      │ 50000  │
+│ Shipped   │ 3      │ 311500 │
+└───────────┴────────┴────────┘
+
+Total number of records retrieved: 3.
+
+### A10 Opportunity
+SOQL: SELECT Name, Amount, StageName, Account.Name FROM Opportunity WHERE Name LIKE 'Zenith%'
+Querying Data... done
+┌───────────────────────────────────┬────────┬─────────────┬──────────────────┐
+│ NAME                              │ AMOUNT │ STAGENAME   │ ACCOUNT.NAME     │
+├───────────────────────────────────┼────────┼─────────────┼──────────────────┤
+│ Zenith Logistics - Laptop Refresh │ 650000 │ Prospecting │ Zenith Logistics │
+└───────────────────────────────────┴────────┴─────────────┴──────────────────┘
+
+Total number of records retrieved: 1.
+
+### A10 Campaign member
+SOQL: SELECT Campaign.Name, Status, Contact.Name FROM CampaignMember WHERE Campaign.Name='Nov Tech Refresh'
+Querying Data... done
+┌──────────────────┬────────┬──────────────┐
+│ CAMPAIGN.NAME    │ STATUS │ CONTACT.NAME │
+├──────────────────┼────────┼──────────────┤
+│ Nov Tech Refresh │ Sent   │ Kavya Rao    │
+└──────────────────┴────────┴──────────────┘
+
+Total number of records retrieved: 1.
+
+### A11 Record page
+SOQL: SELECT DeveloperName, MasterLabel FROM FlexiPage WHERE DeveloperName='Order_Record_Page'
+Querying Data... done
+Error (1): sObject type 'FlexiPage' is not supported.
+
+
+
+### A9-5 SOSL
+Querying Data... done
+Account
+┌─────────────────┬────────────┐
+│ Name            │ Industry   │
+├─────────────────┼────────────┤
+│ Nova Healthcare │ Healthcare │
+└─────────────────┴────────────┘
+
+

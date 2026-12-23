@@ -1,0 +1,48 @@
+# A8_CLI - Apex test run 707gK00001FuaCz results and code coverage
+# Captured: 2026-12-21 15:37:14 IST | Org alias: QuickDeal | read-only
+$ sf apex get test --target-org QuickDeal --test-run-id 707gK00001FuaCz --code-coverage
+
+=== Test Results
+TEST NAME                                                            OUTCOME  MESSAGE  RUNTIME (MS)
+───────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+OrderTriggerTest.discountValidation_blocksAbove30                    Pass              30          
+OrderTriggerTest.nonShipStatus_noStockChange                         Pass              170         
+OrderTriggerTest.shipOrder_insufficientStock_blocked                 Pass              249         
+OrderTriggerTest.shipOrder_reducesStock                              Pass              128         
+OrderTriggerTest.shipOrders_bulk200                                  Pass              2802        
+OrderTriggerTest.shipOrders_competingPartialSuccess                  Pass              248         
+OrderSummaryControllerTest.getSummary_nullOrderId_throwsException    Pass              11          
+OrderSummaryControllerTest.getSummary_returnsExpectedValuesAndItems  Pass              96          
+
+
+=== Apex Code Coverage by Class
+CLASSES                     PERCENT  UNCOVERED LINES   
+──────────────────────────  ───────  ──────────────────
+OrderTriggerHandler         91%      12,42,52,73,81,...
+InsufficientStockException  0%                         
+OrderSummaryController      97%      48                
+OrderTrigger                100%                       
+
+
+=== Test Setup Time by Test Class for Run 707gK00001FuaCz
+TEST SETUP METHOD NAME                SETUP TIME
+────────────────────────────────────  ──────────
+OrderTriggerTest.setupData            797       
+OrderSummaryControllerTest.setupData  349       
+
+
+=== Test Summary
+NAME                 VALUE                                         
+───────────────────  ──────────────────────────────────────────────
+Outcome              Passed                                        
+Tests Ran            10                                            
+Pass Rate            100%                                          
+Fail Rate            0%                                            
+Skip Rate            0%                                            
+Test Run Id          707gK00001FuaCz                               
+Test Setup Time      1146 ms                                       
+Test Execution Time  3734 ms                                       
+Test Total Time      4880 ms                                       
+Org Id               00DgK00000hpzezUAA                            
+Org Wide Coverage    92%                                           
+

@@ -1,0 +1,75 @@
+# A12_CLI - Deployment report for 0AfgK00000fBEo1SAG and local Git history
+# Captured: 2026-12-21 15:38:17 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf project deploy report --target-org 'QuickDeal' --job-id 0AfgK00000fBEo1SAG;
+echo; echo '$ git log --oneline'; git -C '/c/Users/vikash_s/OneDrive - LevelShift/Desktop/QuickDeal/QuickDeal' log --oneline
+
+0AfgK00000fBEo1SAG... Succeeded
+
+Deploy Info
+┌──────────────────────────┬──────────────────────────┐
+│ Key                      │ Value                    │
+├──────────────────────────┼──────────────────────────┤
+│ checkOnly                │ false                    │
+│ completedDate            │ 2026-12-21T06:28:41.000Z │
+│ createdBy                │ 005gK0000AUnuo9          │
+│ createdByName            │ VIKASH SINGH             │
+│ createdDate              │ 2026-12-21T06:28:24.000Z │
+│ done                     │ true                     │
+│ id                       │ 0AfgK00000fBEo1SAG       │
+│ ignoreWarnings           │ false                    │
+│ lastModifiedDate         │ 2026-12-21T06:28:41.000Z │
+│ numberComponentErrors    │ 0                        │
+│ numberComponentsDeployed │ 7                        │
+│ numberComponentsTotal    │ 7                        │
+│ numberFiles              │ 20                       │
+│ numberTestErrors         │ 0                        │
+│ numberTestsCompleted     │ 8                        │
+│ numberTestsTotal         │ 8                        │
+│ rollbackOnError          │ true                     │
+│ runTestsEnabled          │ true                     │
+│ startDate                │ 2026-12-21T06:28:28.000Z │
+│ status                   │ Succeeded                │
+│ success                  │ true                     │
+│ zipSize                  │ 29762                    │
+└──────────────────────────┴──────────────────────────┘
+
+
+Deploy Options
+┌──────────────────┬────────────────────────────────────────────────────────────┐
+│ Key              │ Value                                                      │
+├──────────────────┼────────────────────────────────────────────────────────────┤
+│ json             │ true                                                       │
+│ dry-run          │ false                                                      │
+│ ignore-conflicts │ false                                                      │
+│ ignore-errors    │ false                                                      │
+│ ignore-warnings  │ false                                                      │
+│ target-org       │ <redacted-username>             │
+│ tests            │ OrderTriggerTest,OrderSummaryControllerTest                │
+│ test-level       │ RunSpecifiedTests                                          │
+│ api              │ SOAP                                                       │
+│ manifest         │ C:\Users\vikash_s\.sf\manifestCache\0AfgK00000fBEo1SAG.xml │
+│ wait             │ 33 minutes                                                 │
+│ isMdapi          │ false                                                      │
+│ status           │ Succeeded                                                  │
+│ job-id           │ 0AfgK00000fBEo1SAG                                         │
+└──────────────────┴────────────────────────────────────────────────────────────┘
+
+
+Test Results Summary
+Passing: 8
+Failing: 0
+Total: 8
+Time: 8930
+
+$ git log --oneline
+fc1ad17 docs(evidence): add organized A1-A12 folders, screenshot tracker, A11 activation verification and evidence pack builder
+e23f029 docs(A10): record verified Nov Tech Refresh Campaign and Campaign Member
+0206c78 docs(A12): add assessment documentation, deployment log, test results and evidence checklist
+459e3fc feat(A10): add QuickDeal reports and dynamic Sales Overview dashboard
+0fcf460 feat(A7,A8,A11): add bulkified OrderTrigger, tests, OrderSummaryController, LWC and record page
+32eebec feat(A5,A6): add page layouts, tabs, flows, cancel action and high-value approval process
+f7a7851 feat(A4): add security metadata, roles, muting sets, baseline profile and sharing rules
+47aeeb8 feat(A2): add seed CSV files and Salesforce bulk import success results
+91e0fe1 feat(A1,A3,A5): data model, formulas, validation rules, record types and compact layout
+fafe5f7 chore: baseline QuickDeal SFDX project configuration

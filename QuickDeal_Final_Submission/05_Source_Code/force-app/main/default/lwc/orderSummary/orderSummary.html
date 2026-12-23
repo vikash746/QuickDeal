@@ -1,0 +1,64 @@
+<template>
+    <lightning-card title="Order Summary" icon-name="standard:orders">
+        <template lwc:if={isLoading}>
+            <div class="slds-p-around_medium slds-is-relative" style="min-height: 5rem;">
+                <lightning-spinner alternative-text="Loading order summary" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template lwc:elseif={errorMessage}>
+            <div class="slds-p-around_medium slds-text-color_error">
+                <p>{errorMessage}</p>
+            </div>
+        </template>
+
+        <template lwc:elseif={summary}>
+            <div class="slds-p-horizontal_medium slds-p-bottom_small">
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-bottom_small slds-grid_vertical-align-center">
+                    <div class="slds-col slds-grow">
+                        <span class="slds-text-heading_small slds-m-right_x-small">{summary.orderNumber}</span>
+                        <lightning-badge label={summary.priority} class={priorityBadgeClass}></lightning-badge>
+                    </div>
+                </div>
+
+                <div class="slds-box slds-box_x-small slds-theme_shade slds-m-bottom_small">
+                    <p class="slds-text-body_small">
+                        <strong>{summary.orderNumber}</strong> |
+                        <span> {summary.priority}</span> |
+                        <span> Items: <strong>{summary.itemCount}</strong></span>
+                    </p>
+                    <div class="slds-grid slds-wrap slds-m-top_x-small">
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="slds-text-title_caps">Gross</div>
+                            <div class="slds-text-body_regular">
+                                <lightning-formatted-number value={summary.grossAmount} format-style="decimal" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="slds-text-title_caps">Discount</div>
+                            <div class="slds-text-body_regular">{summary.discountPercent}%</div>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3">
+                            <div class="slds-text-title_caps">Net</div>
+                            <div class="slds-text-body_regular slds-text-title_bold">
+                                <lightning-formatted-number value={summary.netAmount} format-style="decimal" minimum-fraction-digits="2" maximum-fraction-digits="2"></lightning-formatted-number>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <template lwc:if={hasItems}>
+                    <lightning-datatable
+                        key-field="id"
+                        data={summary.items}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak">No order items found for this order.</p>
+                </template>
+            </div>
+        </template>
+    </lightning-card>
+</template>

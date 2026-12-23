@@ -1,0 +1,59 @@
+# A9_CLI - A9 SOQL tasks 1-4 and SOSL task 5
+# Captured: 2026-12-21 15:37:22 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT Name, Net_Amount__c FROM Order__c WHERE Net_Amount__c >= 100000 ORDER BY Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Name, (SELECT Name FROM Orders__r ORDER BY Name) FROM Account WHERE Customer_Code__c != null ORDER BY Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Product__r.Name, Quantity__c, Order__r.Account__r.Name FROM Order_Item__c WHERE Order__r.Name = 'ORD-1005' ORDER BY Product__r.Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Status__c, COUNT(Id) orderCount, SUM(Total_Amount__c) totalAmount FROM Order__c WHERE Name IN ('ORD-1001','ORD-1002','ORD-1003','ORD-1004','ORD-1005','ORD-1006') GROUP BY Status__c";
+sf data search --target-org 'QuickDeal' --query "FIND {Nova} IN NAME FIELDS RETURNING Account(Name, Industry)"
+
+Querying Data... done
+┌──────────┬───────────────┐
+│ NAME     │ NET_AMOUNT__C │
+├──────────┼───────────────┤
+│ ORD-1001 │ 127300        │
+│ ORD-1003 │ 114750        │
+└──────────┴───────────────┘
+
+Total number of records retrieved: 2.
+Querying Data... done
+┌───────────────────┬────────────────┐
+│ NAME              │ ORDERS__R.NAME │
+├───────────────────┼────────────────┤
+│ Apex Solutions    │ ORD-1001       │
+│                   │ ORD-1004       │
+│ BrightEdge Retail │ ORD-1002       │
+│                   │ ORD-1006       │
+│ Nova Healthcare   │ ORD-1003       │
+│ Orion Education   │ ORD-1005       │
+└───────────────────┴────────────────┘
+
+Total number of records retrieved: 4.
+Querying Data... done
+┌─────────────────┬─────────────┬──────────────────────────┐
+│ PRODUCT__R.NAME │ QUANTITY__C │ ORDER__R.ACCOUNT__R.NAME │
+├─────────────────┼─────────────┼──────────────────────────┤
+│ Laptop Pro 14   │ 1           │ Orion Education          │
+│ USB-C Dock      │ 2           │ Orion Education          │
+└─────────────────┴─────────────┴──────────────────────────┘
+
+Total number of records retrieved: 2.
+Querying Data... done
+┌───────────┬────────────┬─────────────┐
+│ STATUS__C │ ORDERCOUNT │ TOTALAMOUNT │
+├───────────┼────────────┼─────────────┤
+│ Submitted │ 2          │ 123000      │
+│ Cancelled │ 1          │ 50000       │
+│ Shipped   │ 3          │ 311500      │
+└───────────┴────────────┴─────────────┘
+
+Total number of records retrieved: 3.
+Querying Data... done
+Account
+┌─────────────────┬────────────┐
+│ Name            │ Industry   │
+├─────────────────┼────────────┤
+│ Nova Healthcare │ Healthcare │
+└─────────────────┴────────────┘
+
+

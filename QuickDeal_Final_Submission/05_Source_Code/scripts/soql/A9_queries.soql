@@ -1,0 +1,15 @@
+// A9 reference SOQL statements for the QuickDeal assessment.
+// Run one at a time in Developer Console > Query Editor when capturing screenshot A9_01.
+// Expected results are listed in QUICKDEAL_TEST_RESULTS.md (A9).
+
+// 1. Orders whose Net Amount is 100,000 or more -> ORD-1001 (127,300), ORD-1003 (114,750)
+SELECT Name, Account__r.Name, Net_Amount__c FROM Order__c WHERE Net_Amount__c >= 100000 ORDER BY Name
+
+// 2. Parent-to-child: each Account with its orders
+SELECT Name, (SELECT Name FROM Orders__r ORDER BY Name) FROM Account WHERE Customer_Code__c != null ORDER BY Name
+
+// 3. Child-to-parent: items of ORD-1005 with product and account name
+SELECT Product__r.Name, Quantity__c, Order__r.Account__r.Name FROM Order_Item__c WHERE Order__r.Name = 'ORD-1005' ORDER BY Product__r.Name
+
+// 4. Aggregate: number of orders and sum of Total Amount by Status
+SELECT Status__c, COUNT(Id) orderCount, SUM(Total_Amount__c) totalAmount FROM Order__c GROUP BY Status__c

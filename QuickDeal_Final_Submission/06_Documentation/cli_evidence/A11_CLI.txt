@@ -1,0 +1,22 @@
+# A11_CLI - orderSummary LWC bundle and Order record page (Tooling API)
+# Captured: 2026-12-21 15:38:06 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --use-tooling-api --query "SELECT DeveloperName, ApiVersion FROM LightningComponentBundle WHERE DeveloperName = 'orderSummary'";
+sf data query --target-org 'QuickDeal' --use-tooling-api --query "SELECT DeveloperName, MasterLabel, Type, EntityDefinitionId FROM FlexiPage WHERE DeveloperName = 'Order_Record_Page'"
+
+Querying Data... done
+┌───────────────┬────────────┐
+│ DEVELOPERNAME │ APIVERSION │
+├───────────────┼────────────┤
+│ orderSummary  │ 68         │
+└───────────────┴────────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌───────────────────┬───────────────────┬────────────┬────────────────────┐
+│ DEVELOPERNAME     │ MASTERLABEL       │ TYPE       │ ENTITYDEFINITIONID │
+├───────────────────┼───────────────────┼────────────┼────────────────────┤
+│ Order_Record_Page │ Order Record Page │ RecordPage │ 01IgK000009KoMs    │
+└───────────────────┴───────────────────┴────────────┴────────────────────┘
+
+Total number of records retrieved: 1.

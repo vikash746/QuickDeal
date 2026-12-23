@@ -1,0 +1,14 @@
+# A3_CLI_RULES - Active validation rules (Tooling API)
+# Captured: 2026-12-21 15:36:48 IST | Org alias: QuickDeal | read-only
+$ sf data query --target-org QuickDeal --use-tooling-api --query SELECT ValidationName, Active, ErrorMessage, EntityDefinition.QualifiedApiName FROM ValidationRule WHERE EntityDefinition.QualifiedApiName IN ('Order__c','Order_Item__c') ORDER BY ValidationName
+
+Querying Data... done
+┌──────────────────────────────┬────────┬─────────────────────────────────────────────────────────────────┬───────────────────────────────────┐
+│ VALIDATIONNAME               │ ACTIVE │ ERRORMESSAGE                                                    │ ENTITYDEFINITION.QUALIFIEDAPINAME │
+├──────────────────────────────┼────────┼─────────────────────────────────────────────────────────────────┼───────────────────────────────────┤
+│ Cancellation_Reason_Required │ true   │ Please enter a cancellation reason before cancelling the order. │ Order__c                          │
+│ Discount_Range               │ true   │ Discount must be between 0 and 30 percent.                      │ Order__c                          │
+│ Quantity_Greater_Than_Zero   │ true   │ Quantity must be greater than zero.                             │ Order_Item__c                     │
+└──────────────────────────────┴────────┴─────────────────────────────────────────────────────────────────┴───────────────────────────────────┘
+
+Total number of records retrieved: 3.

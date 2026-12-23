@@ -1,0 +1,17 @@
+# A3_CLI - Formula field values on the seed orders
+# Captured: 2026-12-21 15:36:43 IST | Org alias: QuickDeal | read-only
+$ sf data query --target-org QuickDeal --query SELECT Name, Status__c, Total_Amount__c, Discount_Percent__c, Net_Amount__c, Priority_Label__c, Account_Industry__c, Days_Open__c FROM Order__c WHERE Name IN ('ORD-1001','ORD-1002','ORD-1003','ORD-1004','ORD-1005','ORD-1006') ORDER BY Name
+
+Querying Data... done
+┌──────────┬───────────┬─────────────────┬─────────────────────┬───────────────┬───────────────────┬─────────────────────┬──────────────┐
+│ NAME     │ STATUS__C │ TOTAL_AMOUNT__C │ DISCOUNT_PERCENT__C │ NET_AMOUNT__C │ PRIORITY_LABEL__C │ ACCOUNT_INDUSTRY__C │ DAYS_OPEN__C │
+├──────────┼───────────┼─────────────────┼─────────────────────┼───────────────┼───────────────────┼─────────────────────┼──────────────┤
+│ ORD-1001 │ Shipped   │ 134000          │ 5                   │ 127300        │ High Value        │ IT Services         │ 48           │
+│ ORD-1002 │ Submitted │ 43000           │ 0                   │ 43000         │ Standard          │ Retail              │ 46           │
+│ ORD-1003 │ Shipped   │ 127500          │ 10                  │ 114750        │ High Value        │ Healthcare          │ 41           │
+│ ORD-1004 │ Cancelled │ 50000           │ 0                   │ 50000         │ Standard          │ IT Services         │ 39           │
+│ ORD-1005 │ Submitted │ 80000           │ 5                   │ 76000         │ Standard          │ Education           │ 36           │
+│ ORD-1006 │ Shipped   │ 50000           │ 15                  │ 42500         │ Standard          │ Retail              │ 33           │
+└──────────┴───────────┴─────────────────┴─────────────────────┴───────────────┴───────────────────┴─────────────────────┴──────────────┘
+
+Total number of records retrieved: 6.

@@ -1,0 +1,46 @@
+=== Test Results
+TEST NAME                                                            OUTCOME  MESSAGE  RUNTIME (MS)
+───────────────────────────────────────────────────────────────────  ───────  ───────  ────────────
+OrderTriggerTest.discountValidation_blocksAbove30                    Pass              27          
+OrderTriggerTest.nonShipStatus_noStockChange                         Pass              150         
+OrderTriggerTest.shipOrder_insufficientStock_blocked                 Pass              275         
+OrderTriggerTest.shipOrder_reducesStock                              Pass              80          
+OrderTriggerTest.shipOrders_bulk200                                  Pass              3394        
+OrderTriggerTest.shipOrders_competingPartialSuccess                  Pass              222         
+OrderSummaryControllerTest.getSummary_nullOrderId_throwsException    Pass              20          
+OrderSummaryControllerTest.getSummary_returnsExpectedValuesAndItems  Pass              92          
+
+
+=== Apex Code Coverage by Class
+CLASSES                     PERCENT  UNCOVERED LINES   
+──────────────────────────  ───────  ──────────────────
+OrderTriggerHandler         91%      12,42,52,73,81,...
+InsufficientStockException  0%                         
+OrderSummaryController      97%      48                
+OrderTrigger                100%                       
+
+
+=== Test Setup Time by Test Class for Run 707gK00001FyUwX
+TEST SETUP METHOD NAME                SETUP TIME
+────────────────────────────────────  ──────────
+OrderTriggerTest.setupData            1008      
+OrderSummaryControllerTest.setupData  948       
+
+
+=== Test Summary
+NAME                 VALUE                                         
+───────────────────  ──────────────────────────────────────────────
+Outcome              Passed                                        
+Tests Ran            10                                            
+Pass Rate            100%                                          
+Fail Rate            0%                                            
+Skip Rate            0%                                            
+Test Run Id          707gK00001FyUwX                               
+Test Setup Time      1956 ms                                       
+Test Execution Time  4260 ms                                       
+Test Total Time      6216 ms                                       
+Org Id               00DgK00000hpzezUAA                            
+Username             vikashsinghvks2003.fd8d13d638cd@agentforce.com
+Org Wide Coverage    92%                                           
+
+exit 0

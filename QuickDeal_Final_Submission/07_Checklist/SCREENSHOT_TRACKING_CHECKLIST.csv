@@ -1,0 +1,64 @@
+Section,Figure,Filename,Title,Bytes,Status
+A1,Figure A1.1,A1_01_Schema_Builder.png,"Schema Builder Data Model",240259,Verified
+A1,Figure A1.2,A1_02_Order_Fields.png,"Order__c Fields & Relationships",134841,Verified
+A1,Figure A1.3,A1_03_Order_Item_Fields_MasterDetail.png,"Order_Item__c Junction Object Fields",132683,Verified
+A1,Figure A1.4,A1_04_Product_Fields.png,"Product__c Fields & Relationships",136649,Verified
+A1,Figure A1.5,A1_05_Account_Customer_Code.png,"Account.Customer_Code__c External ID",115466,Verified
+A1,Figure A1.6,A1_06_ORD1001_Rollups.png,"ORD-1001 Roll-Up Summary Verification",82412,Verified
+A2,Figure A2.1,A2_01_Bulk_Data_Load_Jobs.png,"Bulk Data Load Jobs (4 Completed, 0 Failed)",127801,Verified
+A2,Figure A2.2,A2_02_Accounts_List.png,"Accounts List View",68855,Verified
+A2,Figure A2.3,A2_03_Products_List.png,"Imported Products Verification (P001–P006)",91629,Verified
+A2,Figure A2.4,A2_04_Orders_List.png,"Orders Lightning List View",56350,Verified
+A2,Figure A2.5,A2_05_Order_Items_List.png,"Imported Order Items Verification (11 Rows)",110043,Verified
+A3,Figure A3.1,A3_01_ORD1003_Formulas.png,"ORD-1003 Formula Field Calculation",83134,Verified
+A3,Figure A3.2,A3_02_ORD1002_Formulas.png,"ORD-1002 Formula Field Calculation",82835,Verified
+A3,Figure A3.3,A3_03_Order_Validation_Rules.png,"Order__c Active Validation Rules",120138,Verified
+A3,Figure A3.4,A3_04_Order_Item_Validation_Rule.png,"Order_Item__c Active Validation Rule",107788,Verified
+A3,Figure A3.5,A3_05_Discount35_Blocked.png,"Live Validation Block — Discount 35%",79806,Verified
+A3,Figure A3.6,A3_06_Cancel_Reason_Blocked.png,"Live Validation Block — Blank Cancellation Reason",82093,Verified
+A3,Figure A3.7,A3_07_Quantity0_Blocked.png,"Live Validation Block — Quantity 0",60577,Verified
+A4,Figure A4.1,A4_01_Users.png,"QuickDeal Users, Roles & Profiles",120699,Verified
+A4,Figure A4.2,A4_02_Role_Hierarchy.png,"Role Hierarchy Configuration",133333,Verified
+A4,Figure A4.3,A4_03_Permission_Sets.png,"Custom Permission Sets",152814,Verified
+A4,Figure A4.4,A4_04_PSG_Sales_Team_Muting.png,"Permission Set Group — Sales_Team",139405,Verified
+A4,Figure A4.5,A4_05_PSG_Sales_Manager_Access.png,"Permission Set Group — Sales_Manager_Access",144391,Verified
+A4,Figure A4.6,A4_06_Discount_FLS.png,"Field-Level Security on Discount_Percent__c",119958,Verified
+A4,Figure A4.7,A4_07_OWD_and_Sharing_Rule.png,"Organization-Wide Defaults (OWD)",130970,Verified
+A4,Figure A4.8,A4_08_Order_Sharing_Rules.png,"Criteria-Based Order Sharing Rule",138668,Verified
+A4,Figure A4.9,A4_09_ORD1005_Manual_Share.png,"Manual Share on ORD-1005",97488,Verified
+A5,Figure A5.1,A5_01_Record_Types.png,"Order__c Record Types",123204,Verified
+A5,Figure A5.2,A5_02_Page_Layouts.png,"Order__c Page Layouts",124423,Verified
+A5,Figure A5.3,A5_03_Compact_Layout.png,"Order__c Compact Layout",109891,Verified
+A5,Figure A5.4,A5_04_Custom_Tabs.png,"Custom Object Tabs",140891,Verified
+A5,Figure A5.5,A5_05_New_Bulk_Order_Form.png,"New Bulk Order Form & Picklist Restriction",69446,Verified
+A5,Figure A5.6,A5_06_New_Standard_Order_Form.png,"New Standard Order Form",64997,Verified
+A5,Figure A5.7,A5_07_Highlights_Panel.png,"Highlights Panel (Compact Layout) on ORD-1001",82412,Verified
+A6,Figure A6.1,A6_01_Flows_List.png,"Active QuickDeal Flows",199953,Verified
+A6,Figure A6.2,A6_02_Submitted_Followup_Flow.png,"Flow Builder — Order - Submitted Follow-up",96000,Verified
+A6,Figure A6.3,A6_03_Create_Followup_Task_Flow.png,"Flow Builder — Create Follow-up Task Subflow",69954,Verified
+A6,Figure A6.4,A6_04_Approval_Process.png,"High Value Order Approval Process",151201,Verified
+A6,Figure A6.5,A6_05_Cancel_Order_Required_Reason.png,"Cancel Order Screen Flow — Required Reason",84091,Verified
+A7,Figure A7.1,A7_01_Apex_Triggers.png,"OrderTrigger Definition",100613,Verified
+A7,Figure A7.2,A7_02_OrderTriggerHandler.png,"OrderTriggerHandler Class",151140,Verified
+A7,Figure A7.3,A7_03_InsufficientStockException.png,"InsufficientStockException Class",96112,Verified
+A8,Figure A8.1,A8_01_Apex_Test_Execution.png,"Apex Test Execution History (10/10 Passed)",82306,Verified
+A8,Figure A8.2,A8_02_Apex_Classes_Coverage.png,"Apex Classes & 92% Org-Wide Coverage",155099,Verified
+A9,Figure A9.1,A9_01_SOQL_HighValue.png,"SOQL Query 1 — High Value Orders",49341,Verified
+A9,Figure A9.2,A9_02_SOQL_Parent_Child.png,"SOQL Query 2 — Parent-to-Child Subquery",66051,Verified
+A9,Figure A9.3,A9_03_SOQL_Child_Parent.png,"SOQL Query 3 — Child-to-Parent Traversal",67820,Verified
+A9,Figure A9.4,A9_04_SOQL_Aggregate.png,"SOQL Query 4 — Aggregate by Status",69148,Verified
+A9,Figure A9.5,A9_05_SOSL_Nova.png,"SOSL Query 5 — Search for 'Nova'",65395,Verified
+A10,Figure A10.1,A10_01_High_Value_Orders_Report.png,"Tabular Report — High Value Orders",53718,Verified
+A10,Figure A10.2,A10_02_Orders_by_Status_Report.png,"Summary Report — Orders by Status (Donut Chart)",90303,Verified
+A10,Figure A10.3,A10_03_Industry_by_Status_Matrix.png,"Matrix Report — Industry by Status",58283,Verified
+A10,Figure A10.4,A10_04_Active_Orders_by_Status.png,"Source Report — Active Orders by Status",72260,Verified
+A10,Figure A10.5,A10_05_Active_Revenue_by_Customer.png,"Source Report — Active Revenue by Customer",84447,Verified
+A10,Figure A10.6,A10_06_Sales_Overview_Dashboard.png,"Dynamic Dashboard — QuickDeal Sales Overview",102699,Verified
+A10,Figure A10.7,A10_07_Campaign_Nov_Tech_Refresh.png,"Campaign — Nov Tech Refresh",91688,Verified
+A10,Figure A10.8,A10_08_Opportunity_650000.png,"Opportunity — Zenith Logistics - Laptop Refresh",106138,Verified
+A11,Figure A11.1,A11_01_ORD1001_LWC.png,"ORD-1001 with orderSummary LWC",82412,Verified
+A11,Figure A11.2,A11_02_ORD1002_CancelReason_Hidden.png,"ORD-1002 — Dynamic Forms (Cancel Reason Hidden)",82835,Verified
+A11,Figure A11.3,A11_03_ORD1004_CancelReason_Visible.png,"ORD-1004 — Dynamic Forms (Cancel Reason Visible)",79672,Verified
+A11,Figure A11.4,A11_04_Lightning_Pages_List.png,"Lightning App Builder Pages",98985,Verified
+A11,Figure A11.5,A11_05_LWC_Bundle.png,"Lightning Web Component Bundle — orderSummary",110794,Verified
+A12,Figure A12.1,A12_01_Deployment_Status.png,"Deployment Status — CLI Validations & Deploys",148298,Verified

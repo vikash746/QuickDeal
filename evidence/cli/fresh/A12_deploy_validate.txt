@@ -1,0 +1,52 @@
+Validating Deployment of v68.0 metadata to vikashsinghvks2003.fd8d13d638cd@agentforce.com using the v68.0 SOAP API.
+
+ ───────────── Validating Deployment ─────────────
+
+
+ ✔Preparing 483ms
+ ◯ Waiting for the org to respond - Skipped
+ ✔Deploying Metadata 3.51s
+   ▸ Components: 7/7 (100%)
+ ✔Running Tests 3.31s
+   ▸ Successful: 8/8 (100%)
+   ▸ Failed: \
+ ◯ Updating Source Tracking - Skipped
+ ✔Done 0ms
+
+ Status: Succeeded
+ Deploy ID: 0AfgK00000fDVXqSAO
+ Target Org: vikashsinghvks2003.fd8d13d638cd@agentforce.com
+ Elapsed Time: 7.29s
+
+
+Validated Source
+┌───────────┬────────────────────────────┬──────────────────────────┬────────────────────────────────────────────────────────────────────────┐
+│ State     │ Name                       │ Type                     │ Path                                                                   │
+├───────────┼────────────────────────────┼──────────────────────────┼────────────────────────────────────────────────────────────────────────┤
+│ Unchanged │ InsufficientStockException │ ApexClass                │ force-app\main\default\classes\InsufficientStockException.cls          │
+│ Unchanged │ InsufficientStockException │ ApexClass                │ force-app\main\default\classes\InsufficientStockException.cls-meta.xml │
+│ Unchanged │ OrderSummaryController     │ ApexClass                │ force-app\main\default\classes\OrderSummaryController.cls              │
+│ Unchanged │ OrderSummaryController     │ ApexClass                │ force-app\main\default\classes\OrderSummaryController.cls-meta.xml     │
+│ Unchanged │ OrderSummaryControllerTest │ ApexClass                │ force-app\main\default\classes\OrderSummaryControllerTest.cls          │
+│ Unchanged │ OrderSummaryControllerTest │ ApexClass                │ force-app\main\default\classes\OrderSummaryControllerTest.cls-meta.xml │
+│ Unchanged │ OrderTriggerHandler        │ ApexClass                │ force-app\main\default\classes\OrderTriggerHandler.cls                 │
+│ Unchanged │ OrderTriggerHandler        │ ApexClass                │ force-app\main\default\classes\OrderTriggerHandler.cls-meta.xml        │
+│ Unchanged │ OrderTriggerTest           │ ApexClass                │ force-app\main\default\classes\OrderTriggerTest.cls                    │
+│ Unchanged │ OrderTriggerTest           │ ApexClass                │ force-app\main\default\classes\OrderTriggerTest.cls-meta.xml           │
+│ Unchanged │ OrderTrigger               │ ApexTrigger              │ force-app\main\default\triggers\OrderTrigger.trigger                   │
+│ Unchanged │ OrderTrigger               │ ApexTrigger              │ force-app\main\default\triggers\OrderTrigger.trigger-meta.xml          │
+│ Changed   │ orderSummary               │ LightningComponentBundle │ force-app\main\default\lwc\orderSummary\orderSummary.html              │
+│ Changed   │ orderSummary               │ LightningComponentBundle │ force-app\main\default\lwc\orderSummary\orderSummary.js                │
+│ Changed   │ orderSummary               │ LightningComponentBundle │ force-app\main\default\lwc\orderSummary\orderSummary.js-meta.xml       │
+└───────────┴────────────────────────────┴──────────────────────────┴────────────────────────────────────────────────────────────────────────┘
+
+
+Test Results Summary
+Passing: 8
+Failing: 0
+Total: 8
+Time: 4508
+
+Successfully validated the deployment (0AfgK00000fDVXqSAO).
+Run "sf project deploy quick --job-id 0AfgK00000fDVXqSAO" to execute this deploy
+exit 0

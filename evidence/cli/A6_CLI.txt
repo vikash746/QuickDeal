@@ -1,0 +1,24 @@
+# A6_CLI - Active flows and approval process
+# Captured: 2026-12-21 15:37:04 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT ApiName, Label, ProcessType, IsActive FROM FlowDefinitionView WHERE ApiName IN ('Create_Follow_up_Task','Order_Submitted_Follow_up','Cancel_Order') ORDER BY ApiName";
+sf data query --target-org 'QuickDeal' --query "SELECT DeveloperName, Name, State, TableEnumOrId FROM ProcessDefinition WHERE DeveloperName = 'High_Value_Order_Approval'"
+
+Querying Data... done
+┌───────────────────────────┬─────────────────────────────┬──────────────────┬──────────┐
+│ APINAME                   │ LABEL                       │ PROCESSTYPE      │ ISACTIVE │
+├───────────────────────────┼─────────────────────────────┼──────────────────┼──────────┤
+│ Cancel_Order              │ Cancel Order                │ Flow             │ true     │
+│ Create_Follow_up_Task     │ Create Follow-up Task       │ AutoLaunchedFlow │ true     │
+│ Order_Submitted_Follow_up │ Order - Submitted Follow-up │ AutoLaunchedFlow │ true     │
+└───────────────────────────┴─────────────────────────────┴──────────────────┴──────────┘
+
+Total number of records retrieved: 3.
+Querying Data... done
+┌───────────────────────────┬───────────────────────────┬────────┬───────────────┐
+│ DEVELOPERNAME             │ NAME                      │ STATE  │ TABLEENUMORID │
+├───────────────────────────┼───────────────────────────┼────────┼───────────────┤
+│ High_Value_Order_Approval │ High Value Order Approval │ Active │ Order__c      │
+└───────────────────────────┴───────────────────────────┴────────┴───────────────┘
+
+Total number of records retrieved: 1.

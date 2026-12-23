@@ -1,0 +1,216 @@
+commit fc1ad17948e804265a1528fcc4e148e3ed6a52fd
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 13:04:47 +0530
+
+    docs(evidence): add organized A1-A12 folders, screenshot tracker, A11 activation verification and evidence pack builder
+
+ QUICKDEAL_FINAL_SUBMISSION_CHECKLIST.md     |   4 +-
+ QUICKDEAL_PROGRESS.md                       |   2 +-
+ evidence/A1/.gitkeep                        |   0
+ evidence/A10/.gitkeep                       |   0
+ evidence/A11/.gitkeep                       |   0
+ evidence/A12/.gitkeep                       |   0
+ evidence/A2/.gitkeep                        |   0
+ evidence/A3/.gitkeep                        |   0
+ evidence/A4/.gitkeep                        |   0
+ evidence/A5/.gitkeep                        |   0
+ evidence/A6/.gitkeep                        |   0
+ evidence/A7/.gitkeep                        |   0
+ evidence/A8/.gitkeep                        |   0
+ evidence/A9/.gitkeep                        |   0
+ evidence/QuickDeal_PartA_Evidence_Pack.html | 213 ++++++++++++++++++++++++++++
+ evidence/SCREENSHOT_TRACKING_CHECKLIST.csv  |  30 ++++
+ scripts/build_evidence_pack.ps1             | 151 ++++++++++++++++++++
+ scripts/generate_index_pdf.py               | 196 +++++++++++++++++++++++++
+ 18 files changed, 593 insertions(+), 3 deletions(-)
+
+commit e23f0296dfaf9e8f75ba15aa01940659f515d305
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:45:44 +0530
+
+    docs(A10): record verified Nov Tech Refresh Campaign and Campaign Member
+
+ QUICKDEAL_FINAL_SUBMISSION_CHECKLIST.md | 2 +-
+ QUICKDEAL_PROGRESS.md                   | 2 +-
+ QUICKDEAL_TEST_RESULTS.md               | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+
+commit 0206c7820acd6e5ff0a78bc02328e039fe4c0c12
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:18 +0530
+
+    docs(A12): add assessment documentation, deployment log, test results and evidence checklist
+
+ QUICKDEAL_DEPLOYMENT_LOG.md             | 29 ++++++++++++
+ QUICKDEAL_EVIDENCE_CHECKLIST.md         | 33 +++++++++++++
+ QUICKDEAL_FINAL_SUBMISSION_CHECKLIST.md | 23 +++++++++
+ QUICKDEAL_IMPLEMENTATION_GUIDE.md       | 62 ++++++++++++++++++++++++
+ QUICKDEAL_PROGRESS.md                   | 27 +++++++++++
+ QUICKDEAL_TEST_RESULTS.md               | 84 +++++++++++++++++++++++++++++++++
+ evidence/README.md                      |  4 ++
+ 7 files changed, 262 insertions(+)
+
+commit 459e3fc11e1366bda463429d8381d12736dd534e
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:17 +0530
+
+    feat(A10): add QuickDeal reports and dynamic Sales Overview dashboard
+
+ .../QuickDeal_Dashboards.dashboardFolder-meta.xml  |  14 +++
+ .../QuickDeal_Sales_Overview.dashboard-meta.xml    | 138 +++++++++++++++++++++
+ .../QuickDeal_Reports.reportFolder-meta.xml        |  14 +++
+ .../Active_Orders_by_Status.report-meta.xml        |  40 ++++++
+ .../Active_Revenue_by_Customer.report-meta.xml     |  43 +++++++
+ .../High_Value_Orders.report-meta.xml              |  41 ++++++
+ .../Industry_by_Status.report-meta.xml             |  32 +++++
+ .../Orders_by_Status.report-meta.xml               |  58 +++++++++
+ 8 files changed, 380 insertions(+)
+
+commit 0fcf4608a36ecc6ec0d69d7cc1adf8796da096d8
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:16 +0530
+
+    feat(A7,A8,A11): add bulkified OrderTrigger, tests, OrderSummaryController, LWC and record page
+
+ .../default/classes/InsufficientStockException.cls |   5 +
+ .../InsufficientStockException.cls-meta.xml        |   5 +
+ .../default/classes/OrderSummaryController.cls     |  77 +++++
+ .../classes/OrderSummaryController.cls-meta.xml    |   5 +
+ .../default/classes/OrderSummaryControllerTest.cls |  80 +++++
+ .../OrderSummaryControllerTest.cls-meta.xml        |   5 +
+ .../main/default/classes/OrderTriggerHandler.cls   | 141 +++++++++
+ .../classes/OrderTriggerHandler.cls-meta.xml       |   5 +
+ .../main/default/classes/OrderTriggerTest.cls      | 273 +++++++++++++++++
+ .../default/classes/OrderTriggerTest.cls-meta.xml  |   5 +
+ .../Order_Record_Page.flexipage-meta.xml           | 328 +++++++++++++++++++++
+ .../default/lwc/orderSummary/orderSummary.html     |  64 ++++
+ .../main/default/lwc/orderSummary/orderSummary.js  |  52 ++++
+ .../lwc/orderSummary/orderSummary.js-meta.xml      |  17 ++
+ .../main/default/triggers/OrderTrigger.trigger     |   6 +
+ .../default/triggers/OrderTrigger.trigger-meta.xml |   5 +
+ 16 files changed, 1073 insertions(+)
+
+commit 32eebec0f41f3b327057094746444a1408fd604b
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:15 +0530
+
+    feat(A5,A6): add page layouts, tabs, flows, cancel action and high-value approval process
+
+ ...h_Value_Order_Approval.approvalProcess-meta.xml |  77 ++++++++++
+ .../email/QuickDeal_Templates.emailFolder-meta.xml |   6 +
+ .../High_Value_Order_Approval_Email.email          |   9 ++
+ .../High_Value_Order_Approval_Email.email-meta.xml |  11 ++
+ .../main/default/flows/Cancel_Order.flow-meta.xml  | 117 +++++++++++++++
+ .../flows/Create_Follow_up_Task.flow-meta.xml      |  94 ++++++++++++
+ .../flows/Order_Submitted_Follow_up.flow-meta.xml  | 164 +++++++++++++++++++++
+ .../Order__c-Order - Bulk Layout.layout-meta.xml   | 125 ++++++++++++++++
+ ...rder__c-Order - Standard Layout.layout-meta.xml | 125 ++++++++++++++++
+ .../Order__c.Cancel_Order.quickAction-meta.xml     |   8 +
+ .../main/default/tabs/Order_Item__c.tab-meta.xml   |   5 +
+ force-app/main/default/tabs/Order__c.tab-meta.xml  |   5 +
+ .../main/default/tabs/Product__c.tab-meta.xml      |   5 +
+ .../default/workflows/Order__c.workflow-meta.xml   |  36 +++++
+ 14 files changed, 787 insertions(+)
+
+commit f7a7851842665547c2d44a4c68421f8e41a58105
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:15 +0530
+
+    feat(A4): add security metadata, roles, muting sets, baseline profile and sharing rules
+
+ .../default/groups/Warehouse_Team.group-meta.xml   |   5 +
+ ...nager_Access_Muted.mutingpermissionset-meta.xml |  14 ++
+ .../Sales_Team_Muted.mutingpermissionset-meta.xml  |  14 ++
+ ...ales_Manager_Access.permissionsetgroup-meta.xml |  10 ++
+ .../Sales_Team.permissionsetgroup-meta.xml         |   9 ++
+ .../Order_Approver.permissionset-meta.xml          |  46 ++++++
+ .../Order_Entry.permissionset-meta.xml             | 176 +++++++++++++++++++++
+ ...Order_Warehouse_ReadOnly.permissionset-meta.xml | 176 +++++++++++++++++++++
+ .../QuickDeal_Admin_Access.permissionset-meta.xml  | 146 +++++++++++++++++
+ .../QuickDeal_Warehouse_Baseline.profile-meta.xml  |  16 ++
+ .../main/default/roles/Sales_Manager.role-meta.xml |  10 ++
+ .../main/default/roles/Sales_Rep.role-meta.xml     |  10 ++
+ .../main/default/roles/Warehouse.role-meta.xml     |  10 ++
+ .../sharingRules/Order__c.sharingRules-meta.xml    |  18 +++
+ 14 files changed, 660 insertions(+)
+
+commit 47aeeb8cefcfb71604b7312b15069c5c4700dfb9
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:14 +0530
+
+    feat(A2): add seed CSV files and Salesforce bulk import success results
+
+ data/Accounts.csv                                          |  5 +++++
+ data/Order_Items.csv                                       | 12 ++++++++++++
+ data/Orders.csv                                            |  7 +++++++
+ data/Products.csv                                          |  7 +++++++
+ data/import-results/750gK00000sDTpvQAG-success-records.csv |  7 +++++++
+ data/import-results/750gK00000sEQXjQAO-success-records.csv | 12 ++++++++++++
+ data/import-results/750gK00000sETW6QAO-success-records.csv |  5 +++++
+ data/import-results/750gK00000sFEGTQA4-success-records.csv |  7 +++++++
+ 8 files changed, 62 insertions(+)
+
+commit 91e0fe1549d43d04648b941ed545c6d157dca316
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:13 +0530
+
+    feat(A1,A3,A5): data model, formulas, validation rules, record types and compact layout
+
+ .../Account/fields/Customer_Code__c.field-meta.xml | 13 +++++++
+ .../Order_Item__c/Order_Item__c.object-meta.xml    | 26 ++++++++++++++
+ .../fields/Line_Total__c.field-meta.xml            | 13 +++++++
+ .../Order_Item__c/fields/Order__c.field-meta.xml   | 14 ++++++++
+ .../Order_Item__c/fields/Product__c.field-meta.xml | 14 ++++++++
+ .../fields/Quantity__c.field-meta.xml              | 13 +++++++
+ .../fields/Unit_Price__c.field-meta.xml            | 11 ++++++
+ ...ntity_Greater_Than_Zero.validationRule-meta.xml |  9 +++++
+ .../objects/Order__c/Order__c.object-meta.xml      | 27 +++++++++++++++
+ .../Order_Compact_Layout.compactLayout-meta.xml    | 10 ++++++
+ .../fields/Account_Industry__c.field-meta.xml      | 13 +++++++
+ .../Order__c/fields/Account__c.field-meta.xml      | 13 +++++++
+ .../Order__c/fields/Bulk_Notes__c.field-meta.xml   |  9 +++++
+ .../fields/Cancel_Reason__c.field-meta.xml         | 12 +++++++
+ .../Order__c/fields/Days_Open__c.field-meta.xml    | 15 ++++++++
+ .../fields/Discount_Percent__c.field-meta.xml      | 13 +++++++
+ .../Order__c/fields/Item_Count__c.field-meta.xml   | 10 ++++++
+ .../Order__c/fields/Net_Amount__c.field-meta.xml   | 17 +++++++++
+ .../Order__c/fields/Order_Date__c.field-meta.xml   |  9 +++++
+ .../Order__c/fields/Order_Ref__c.field-meta.xml    | 13 +++++++
+ .../fields/Priority_Label__c.field-meta.xml        | 13 +++++++
+ .../Order__c/fields/Status__c.field-meta.xml       | 40 ++++++++++++++++++++++
+ .../Order__c/fields/Total_Amount__c.field-meta.xml | 11 ++++++
+ .../recordTypes/Bulk_Order.recordType-meta.xml     | 27 +++++++++++++++
+ .../recordTypes/Standard_Order.recordType-meta.xml | 31 +++++++++++++++++
+ ...llation_Reason_Required.validationRule-meta.xml |  9 +++++
+ .../Discount_Range.validationRule-meta.xml         |  9 +++++
+ .../objects/Product__c/Product__c.object-meta.xml  | 24 +++++++++++++
+ .../Product__c/fields/Active__c.field-meta.xml     |  9 +++++
+ .../Product__c/fields/Category__c.field-meta.xml   | 30 ++++++++++++++++
+ .../fields/Product_Code__c.field-meta.xml          | 13 +++++++
+ .../Product__c/fields/Stock_Qty__c.field-meta.xml  | 13 +++++++
+ .../Product__c/fields/Unit_Price__c.field-meta.xml | 11 ++++++
+ 33 files changed, 514 insertions(+)
+
+commit fafe5f781d5490e360a0c8a1c52933a954c17091
+Author: Vikash Singh <vikashsinghvks2003.fd8d13d638cd@agentforce.com>
+Date:   2026-12-21 12:39:12 +0530
+
+    chore: baseline QuickDeal SFDX project configuration
+
+ .forceignore                    | 14 ++++++++++
+ .gitignore                      | 43 ++++++++++++++++++++++++++++++
+ .husky/pre-commit               |  1 +
+ .prettierignore                 | 11 ++++++++
+ .prettierrc                     | 17 ++++++++++++
+ .vscode/extensions.json         |  9 +++++++
+ .vscode/launch.json             | 16 ++++++++++++
+ .vscode/settings.json           |  8 ++++++
+ README.md                       | 58 +++++++++++++++++++++++++++++++++++++++++
+ config/project-scratch-def.json | 13 +++++++++
+ eslint.config.js                | 55 ++++++++++++++++++++++++++++++++++++++
+ jest.config.js                  |  6 +++++
+ package.json                    | 44 +++++++++++++++++++++++++++++++
+ scripts/apex/hello.apex         | 10 +++++++
+ scripts/soql/account.soql       |  6 +++++
+ sfdx-project.json               | 12 +++++++++
+ 16 files changed, 323 insertions(+)

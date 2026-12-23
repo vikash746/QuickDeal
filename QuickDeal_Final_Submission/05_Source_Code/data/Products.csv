@@ -1,0 +1,7 @@
+Product_Code__c,Name,Category__c,Unit_Price__c,Stock_Qty__c,Active__c
+P001,Laptop Pro 14,Computers,65000,40,true
+P002,Wireless Mouse,Accessories,800,200,true
+P003,Mechanical Keyboard,Accessories,3500,120,true
+P004,Monitor 27 inch,Displays,18000,60,true
+P005,USB-C Dock,Accessories,7500,80,true
+P006,HD Webcam,Accessories,2500,90,true

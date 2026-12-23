@@ -1,0 +1,38 @@
+Section,Requirement,Built,Evidence,Screenshots,Outstanding
+A1,Account.Customer_Code__c Text(10) Unique External ID,DONE,evidence/cli/A1_CLI.txt,1/1: A1_05_Account_Customer_Code.png,
+A1,Product__c with 5 specified fields,DONE,force-app/.../objects/Product__c,1/1: A1_04_Product_Fields.png,
+A1,Order__c auto-number ORD-{0000} from 1001 + 7 fields,DONE,force-app/.../objects/Order__c,1/1: A1_02_Order_Fields.png,
+A1,"Order_Item__c junction: 2 Master-Detail, Quantity, Unit Price, Line Total",DONE,force-app/.../objects/Order_Item__c,1/1: A1_03_Order_Item_Fields_MasterDetail.png,
+A1,"Roll-ups Total_Amount__c, Item_Count__c (ORD-1001 = 134,000 / 2)",DONE,evidence/cli/fresh/A2_A9_A10_queries.txt,1/1: A1_06_ORD1001_Rollups.png,
+A1,Schema Builder screenshot,DONE,-,1/1: A1_01_Schema_Builder.png,
+A1,Written note: cascade delete and Lookup choice,DONE,Project Report section A1,-,
+A2,"Load 4 Accounts, 6 Products, 6 Orders, 11 Items; 0 errors",DONE,data/import-results/*.csv,"5/5: A2_01_Bulk_Data_Load_Jobs.png, A2_02_Accounts_List.png, A2_03_Products_List.png, A2_04_Orders_List.png, A2_05_Order_Items_List.png",
+A2,"Control totals: 66 units, gross 484,500, net 403,550",DONE,evidence/cli/fresh/A2_A9_A10_queries.txt,-,
+A2,Four CSV files used for loading,DONE,data/*.csv,-,
+A3,"Formulas Net_Amount, Priority_Label, Days_Open, Account_Industry",DONE,evidence/cli/fresh/A2_A9_A10_queries.txt,"2/2: A3_01_ORD1003_Formulas.png, A3_02_ORD1002_Formulas.png",
+A3,3 validation rules with friendly messages,DONE,evidence/cli/A3_CLI_RULES.txt,"4/5: A3_03_Order_Validation_Rules.png, A3_04_Order_Item_Validation_Rule.png, A3_05_Discount35_Blocked.png, A3_06_Cancel_Reason_Blocked.png, A3_07_Quantity0_Blocked.png (pending)",capture screenshots
+A4,"Users Meera, Karthik, Ravi + role hierarchy",DONE,evidence/cli/A4_CLI.txt,"2/2: A4_01_Users.png, A4_02_Role_Hierarchy.png",
+A4,"Permission sets, PSGs and muting",DONE,"force-app/.../permissionsetgroups, mutingpermissionsets","3/3: A4_03_Permission_Sets.png, A4_04_PSG_Sales_Team_Muting.png, A4_05_PSG_Sales_Manager_Access.png",
+A4,FLS Discount_Percent__c read-only (Sales Team) / editable (Managers),DONE,evidence/cli/A4_CLI.txt,1/1: A4_06_Discount_FLS.png,
+A4,"OWD Private, sharing rule to Warehouse Team, manual share ORD-1005",DONE,force-app/.../sharingRules,"3/3: A4_07_OWD_and_Sharing_Rule.png, A4_08_Order_Sharing_Rules.png, A4_09_ORD1005_Manual_Share.png",
+A4,5 user acceptance scenarios,DONE,QUICKDEAL_TEST_RESULTS.md (A4),"0/4: A4_10_Meera_Discount_ReadOnly_NoDelete.png (pending), A4_11_Karthik_Edit_Discount.png (pending), A4_12_Ravi_Orders_List.png (pending), A4_13_Ravi_ORD1005_ReadOnly.png (pending)",capture screenshots
+A5,Record types Standard (5 status) / Bulk (4 status),DONE,force-app/.../recordTypes,"3/3: A5_01_Record_Types.png, A5_05_New_Bulk_Order_Form.png, A5_06_New_Standard_Order_Form.png",
+A5,Page layouts incl. Bulk Handling section,DONE,force-app/.../layouts,"2/2: A5_02_Page_Layouts.png, A5_05_New_Bulk_Order_Form.png",
+A5,Compact layout with 5 fields,DONE,force-app/.../compactLayouts,"2/2: A5_03_Compact_Layout.png, A5_07_Highlights_Panel.png",
+A6,"Auto-launched, record-triggered and screen flows",DONE,force-app/.../flows,"4/4: A6_01_Flows_List.png, A6_02_Submitted_Followup_Flow.png, A6_03_Create_Followup_Task_Flow.png, A6_05_Cancel_Order_Required_Reason.png",
+A6,Approval process High Value Order Approval,DONE,force-app/.../approvalProcesses,1/1: A6_04_Approval_Process.png,
+A6,"Live flow/approval tests (tasks, approve, reject)",DONE,QUICKDEAL_TEST_RESULTS.md (A6),-,
+A6,Agentforce for Admins prompt + review in AI log,PARTIAL,AI log (not recorded - see outstanding),-,record Agentforce for Admins use
+A6,Written migration note,DONE,Project Report section A6,-,
+A7,"OrderTrigger, OrderTriggerHandler, InsufficientStockException, bulkified",DONE,"force-app/.../classes, triggers","3/3: A7_01_Apex_Triggers.png, A7_02_OrderTriggerHandler.png, A7_03_InsufficientStockException.png",
+A8,"OrderTriggerTest 5 required methods, >= 90% coverage",DONE,evidence/cli/fresh/A8_apex_test_run.txt,"2/2: A8_01_Apex_Test_Execution.png, A8_02_Apex_Classes_Coverage.png",
+A9,5 SOQL/SOSL tasks with expected results,DONE,evidence/cli/fresh/A2_A9_A10_queries.txt,"5/5: A9_01_SOQL_HighValue.png, A9_02_SOQL_Parent_Child.png, A9_03_SOQL_Child_Parent.png, A9_04_SOQL_Aggregate.png, A9_05_SOSL_Nova.png",
+A9,GraphQL 3-line comment,DONE,Project Report section A9,-,
+A10,"Tabular, Summary (donut), Matrix reports",DONE,force-app/.../reports,"3/3: A10_01_High_Value_Orders_Report.png, A10_02_Orders_by_Status_Report.png, A10_03_Industry_by_Status_Matrix.png",
+A10,Dynamic dashboard QuickDeal Sales Overview (4 components),DONE,force-app/.../dashboards,"3/3: A10_04_Active_Orders_by_Status.png, A10_05_Active_Revenue_by_Customer.png, A10_06_Sales_Overview_Dashboard.png",
+A10,"Campaign, Lead conversion, Opportunity 650,000",DONE,evidence/cli/fresh/A2_A9_A10_queries.txt,"2/2: A10_07_Campaign_Nov_Tech_Refresh.png, A10_08_Opportunity_650000.png",
+A11,Order record page with Dynamic Forms + orderSummary LWC,DONE,"force-app/.../flexipages, lwc","5/5: A11_01_ORD1001_LWC.png, A11_02_ORD1002_CancelReason_Hidden.png, A11_03_ORD1004_CancelReason_Visible.png, A11_04_Lightning_Pages_List.png, A11_05_LWC_Bundle.png",
+A12,SFDX project + Git commits,PARTIAL,git log (Deployment Report),-,push to GitHub and add link
+A12,Deploy to a SECOND org/sandbox via CLI,PARTIAL,Not done (only validation in same org),1/1: A12_01_Deployment_Status.png,deploy to second org
+A12,Change Sets vs CLI vs Copado comparison,DONE,Project Report section A12,-,
+A12,AI-assisted development log (>= 4 interactions),DONE,Deployment Report section 5,-,

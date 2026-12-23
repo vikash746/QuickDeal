@@ -41,3 +41,17 @@ $RECYCLE.BIN/
 
 # Local environment variables
 .env
+
+# Local PDF build output and previews
+build/
+
+# Local editor settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Salesforce authentication and local state
+.sf/
+.sfdx/

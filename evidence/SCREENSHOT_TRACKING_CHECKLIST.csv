@@ -1,30 +1,68 @@
-ID,Section,Filename,RelativePath,Caption,Status,Notes
-A1_01,A1,A1_01_Schema_Builder.png,evidence/A1/A1_01_Schema_Builder.png,"Complete Schema Builder model showing Account, Product__c, Order__c, Order_Item__c and relationships",Pending,Requires authenticated Salesforce UI login
-A1_02,A1,A1_02_ORD1001_Rollups.png,evidence/A1/A1_02_ORD1001_Rollups.png,"ORD-1001 showing Total_Amount__c = 134,000, Item_Count__c = 2, and 2 related items",Pending,Requires authenticated Salesforce UI login
-A2_01,A2,A2_01_Import_Success_Files.png,evidence/A2/A2_01_Import_Success_Files.png,"Four Salesforce Bulk API success CSVs saved under data/import-results/ (0 error rows)",Pending,Success CSVs exist in data/import-results/
-A2_02,A2,A2_02_Record_Counts.png,evidence/A2/A2_02_Record_Counts.png,"Record counts verified: 4 Accounts, 6 Products, 6 Orders, 11 Order Items",Pending,Verified via SOQL; UI screenshot pending
-A3_01,A3,A3_01_Formula_Fields_Orders.png,evidence/A3/A3_01_Formula_Fields_Orders.png,"ORD-1001, ORD-1002, ORD-1003, and ORD-1005 showing Net Amount, Priority Label, Days Open, Account Industry",Pending,Verified via SOQL; UI screenshot pending
-A3_02,A3,A3_02_Discount_Validation_Error.png,evidence/A3/A3_02_Discount_Validation_Error.png,"Save blocked for Discount_Percent__c = 35 with error message",Pending,Verified via Apex rollback; UI screenshot pending
-A3_03,A3,A3_03_Cancel_Reason_Validation_Error.png,evidence/A3/A3_03_Cancel_Reason_Validation_Error.png,"Save blocked when Status = Cancelled and Cancel_Reason__c is blank",Pending,Verified via Apex rollback; UI screenshot pending
-A3_04,A3,A3_04_Item_Qty_Validation_Error.png,evidence/A3/A3_04_Item_Qty_Validation_Error.png,"Save blocked for Order_Item__c Quantity__c = 0",Pending,Verified via Apex rollback; UI screenshot pending
-A4_01,A4,A4_01_Role_Hierarchy.png,evidence/A4/A4_01_Role_Hierarchy.png,"Role hierarchy showing Sales Manager > Sales Rep and separate Warehouse branch",Pending,Verified live in org; UI screenshot pending
-A4_02,A4,A4_02_Meera_Discount_ReadOnly_NoDelete.png,evidence/A4/A4_02_Meera_Discount_ReadOnly_NoDelete.png,"Logged in as Meera: Discount_Percent__c read-only and Delete hidden (muted)",Pending,Verified via perms/UserRecordAccess; UI screenshot pending
-A4_03,A4,A4_03_Karthik_Edit_Discount.png,evidence/A4/A4_03_Karthik_Edit_Discount.png,"Logged in as Karthik: editing Meera's order Discount % (Role Hierarchy + Order_Approver)",Pending,Verified via perms/UserRecordAccess; UI screenshot pending
-A4_04,A4,A4_04_Ravi_Orders_List.png,evidence/A4/A4_04_Ravi_Orders_List.png,"Logged in as Ravi: Approved orders (sharing rule) plus ORD-1005 (manual share, read-only)",Pending,Verified via UserRecordAccess/Order__Share; UI screenshot pending
-A5_01,A5,A5_01_Bulk_Order_Layout.png,evidence/A5/A5_01_Bulk_Order_Layout.png,"New Bulk Order showing 4 Status values (no Cancelled) and Bulk Handling section",Pending,Deployed; UI screenshot pending
-A5_02,A5,A5_02_Standard_Order_Layout.png,evidence/A5/A5_02_Standard_Order_Layout.png,"New Standard Order showing 5 Status values and no Bulk Handling section",Pending,Deployed; UI screenshot pending
-A5_03,A5,A5_03_Compact_Layout.png,evidence/A5/A5_03_Compact_Layout.png,"Highlights panel showing Order Number, Account, Status, Net Amount, and Priority Label",Pending,Deployed; UI screenshot pending
-A6_01,A6,A6_01_Flows_List.png,evidence/A6/A6_01_Flows_List.png,"Active Flows: Create Follow-up Task, Order - Submitted Follow-up, Cancel Order",Pending,Deployed & Active; UI screenshot pending
-A6_02,A6,A6_02_Approval_Process.png,evidence/A6/A6_02_Approval_Process.png,"High Value Order Approval active configuration and approval history",Pending,Verified live; UI screenshot pending
-A6_03,A6,A6_03_Cancel_Order_Screen_Flow.png,evidence/A6/A6_03_Cancel_Order_Screen_Flow.png,"Cancel Order screen flow showing required reason validation and confirmation message",Pending,Deployed & Active; UI screenshot pending
-A7_01,A7,A7_01_OrderTrigger_And_Handler.png,evidence/A7/A7_01_OrderTrigger_And_Handler.png,"OrderTrigger and bulkified OrderTriggerHandler in VS Code or Setup",Pending,Deployed; screenshot pending
-A8_01,A8,A8_01_Apex_Test_Coverage.png,evidence/A8/A8_01_Apex_Test_Coverage.png,"Apex test run 707gK00001FuaCz: 10/10 passed, 92% org-wide coverage",Pending,Verified via CLI; UI screenshot pending
-A9_01,A9,A9_01_SOQL_SOSL_Results.png,evidence/A9/A9_01_SOQL_SOSL_Results.png,"Developer Console results for all 5 SOQL and SOSL queries",Pending,Verified via CLI; UI screenshot pending
-A10_01,A10,A10_01_High_Value_Orders_Report.png,evidence/A10/A10_01_High_Value_Orders_Report.png,"Tabular report High Value Orders showing ORD-1001 and ORD-1003",Pending,Deployed; UI screenshot pending
-A10_02,A10,A10_02_Orders_by_Status_Report.png,evidence/A10/A10_02_Orders_by_Status_Report.png,"Summary report Orders by Status with donut chart",Pending,Deployed; UI screenshot pending
-A10_03,A10,A10_03_Industry_by_Status_Matrix.png,evidence/A10/A10_03_Industry_by_Status_Matrix.png,"Matrix report Industry by Status showing record counts",Pending,Deployed; UI screenshot pending
-A10_04,A10,A10_04_QuickDeal_Dashboard.png,evidence/A10/A10_04_QuickDeal_Dashboard.png,"QuickDeal Sales Overview dynamic dashboard (Metric 403,550, Donut, Bar, Table)",Pending,Deployed; UI screenshot pending
-A10_05,A10,A10_05_Sales_Cloud_Opp_650000.png,evidence/A10/A10_05_Sales_Cloud_Opp_650000.png,"Opportunity Zenith Logistics - Laptop Refresh (650,000, Prospecting) and Campaign Nov Tech Refresh",Pending,Verified live; UI screenshot pending
-A11_01,A11,A11_01_Order_Summary_LWC_ORD1001.png,evidence/A11/A11_01_Order_Summary_LWC_ORD1001.png,"ORD-1001 on activated Order Record Page: orderSummary LWC card and Cancel_Reason__c hidden",Pending,Page activated & controller verified; UI screenshot pending
-A11_02,A11,A11_02_Dynamic_Form_Cancel_Reason_ORD1004.png,evidence/A11/A11_02_Dynamic_Form_Cancel_Reason_ORD1004.png,"ORD-1004 on activated Order Record Page: Cancel_Reason__c visible with Customer postponed purchase",Pending,Page activated & controller verified; UI screenshot pending
-A12_01,A12,A12_01_CLI_Deploy_Output.png,evidence/A12/A12_01_CLI_Deploy_Output.png,"Salesforce CLI deployment output and local Git commit history",Pending,Git commits exist; screenshot pending
+ID,Section,Filename,RelativePath,Caption,Mode,Status
+A1_01,A1,A1_01_Schema_Builder.png,evidence/A1/A1_01_Schema_Builder.png,"Schema Builder: Account, Product__c, Order__c and Order_Item__c with Lookup and Master-Detail lines",guided,Captured
+A1_02,A1,A1_02_Order_Fields.png,evidence/A1/A1_02_Order_Fields.png,"Order__c fields: Account__c Lookup, roll-ups Total_Amount__c / Item_Count__c, formulas, Status picklist",auto,Captured
+A1_03,A1,A1_03_Order_Item_Fields_MasterDetail.png,evidence/A1/A1_03_Order_Item_Fields_MasterDetail.png,"Order_Item__c junction: Order__c and Product__c Master-Detail, Line_Total__c formula",auto,Captured
+A1_04,A1,A1_04_Product_Fields.png,evidence/A1/A1_04_Product_Fields.png,"Product__c fields: Product_Code__c (Unique, External ID), Category, Unit Price, Stock Qty, Active",auto,Captured
+A1_05,A1,A1_05_Account_Customer_Code.png,evidence/A1/A1_05_Account_Customer_Code.png,Account.Customer_Code__c Text(10) Unique External ID,guided,Captured
+A1_06,A1,A1_06_ORD1001_Rollups.png,evidence/A1/A1_06_ORD1001_Rollups.png,"ORD-1001: Total_Amount__c 134,000, Item_Count__c 2, Order Items related list with 2 items",auto,Captured
+A2_01,A2,A2_01_Bulk_Data_Load_Jobs.png,evidence/A2/A2_01_Bulk_Data_Load_Jobs.png,"Bulk Data Load Jobs: the four QuickDeal loads, records processed and 0 failed",auto,Captured
+A2_02,A2,A2_02_Accounts_List.png,evidence/A2/A2_02_Accounts_List.png,Accounts list with Customer Codes C001-C004,guided,Captured
+A2_03,A2,A2_03_Products_List.png,evidence/A2/A2_03_Products_List.png,Product__c list: 6 products P001-P006,auto,Captured
+A2_04,A2,A2_04_Orders_List.png,evidence/A2/A2_04_Orders_List.png,Order__c list: 6 orders ORD-1001 to ORD-1006,auto,Captured
+A2_05,A2,A2_05_Order_Items_List.png,evidence/A2/A2_05_Order_Items_List.png,Order_Item__c list: 11 items,auto,Captured
+A3_01,A3,A3_01_ORD1003_Formulas.png,evidence/A3/A3_01_ORD1003_Formulas.png,"ORD-1003: Net 114,750, High Value, Healthcare (formula fields)",auto,Captured
+A3_02,A3,A3_02_ORD1002_Formulas.png,evidence/A3/A3_02_ORD1002_Formulas.png,"ORD-1002: Net 43,000, Standard, Retail",auto,Captured
+A3_03,A3,A3_03_Order_Validation_Rules.png,evidence/A3/A3_03_Order_Validation_Rules.png,"Order__c validation rules (discount range, cancellation reason)",auto,Captured
+A3_04,A3,A3_04_Order_Item_Validation_Rule.png,evidence/A3/A3_04_Order_Item_Validation_Rule.png,Order_Item__c validation rule (quantity > 0),auto,Captured
+A3_05,A3,A3_05_Discount35_Blocked.png,evidence/A3/A3_05_Discount35_Blocked.png,Save blocked: Discount must be between 0 and 30 percent.,guided,Captured
+A3_06,A3,A3_06_Cancel_Reason_Blocked.png,evidence/A3/A3_06_Cancel_Reason_Blocked.png,Save blocked: Please enter a cancellation reason before cancelling the order.,guided,Captured
+A3_07,A3,A3_07_Quantity0_Blocked.png,evidence/A3/A3_07_Quantity0_Blocked.png,Save blocked: Quantity must be greater than zero.,guided,Pending
+A4_01,A4,A4_01_Users.png,evidence/A4/A4_01_Users.png,"Users Meera Nair, Karthik Rao, Ravi Kumar with roles and profiles",auto,Captured
+A4_02,A4,A4_02_Role_Hierarchy.png,evidence/A4/A4_02_Role_Hierarchy.png,"Role hierarchy: Sales Manager > Sales Rep, Warehouse",guided,Captured
+A4_03,A4,A4_03_Permission_Sets.png,evidence/A4/A4_03_Permission_Sets.png,"Permission sets Order_Entry, Order_Approver, Order_Warehouse_ReadOnly",auto,Captured
+A4_04,A4,A4_04_PSG_Sales_Team_Muting.png,evidence/A4/A4_04_PSG_Sales_Team_Muting.png,Permission Set Group Sales_Team: Order_Entry + muting permission set,auto,Captured
+A4_05,A4,A4_05_PSG_Sales_Manager_Access.png,evidence/A4/A4_05_PSG_Sales_Manager_Access.png,Permission Set Group Sales_Manager_Access: Order_Entry + Order_Approver + muting,auto,Captured
+A4_06,A4,A4_06_Discount_FLS.png,evidence/A4/A4_06_Discount_FLS.png,Field-level security on Discount_Percent__c,guided,Captured
+A4_07,A4,A4_07_OWD_and_Sharing_Rule.png,evidence/A4/A4_07_OWD_and_Sharing_Rule.png,Sharing Settings: Order OWD Private and rule Approved_Orders_Warehouse_Team,guided,Captured
+A4_08,A4,A4_08_Order_Sharing_Rules.png,evidence/A4/A4_08_Order_Sharing_Rules.png,Order Sharing Rules: Approved orders shared read-only with Warehouse Team,guided,Captured
+A4_09,A4,A4_09_ORD1005_Manual_Share.png,evidence/A4/A4_09_ORD1005_Manual_Share.png,ORD-1005 sharing: Ravi Kumar Read Only (manual share),guided,Captured
+A4_10,A4,A4_10_Meera_Discount_ReadOnly_NoDelete.png,evidence/A4/A4_10_Meera_Discount_ReadOnly_NoDelete.png,As Meera: Discount % read-only and no Delete action on her order,guided,Pending
+A4_11,A4,A4_11_Karthik_Edit_Discount.png,evidence/A4/A4_11_Karthik_Edit_Discount.png,As Karthik: Discount % editable on Meera's order (do not save),guided,Pending
+A4_12,A4,A4_12_Ravi_Orders_List.png,evidence/A4/A4_12_Ravi_Orders_List.png,As Ravi: Orders list shows only Approved orders + ORD-1005,guided,Pending
+A4_13,A4,A4_13_Ravi_ORD1005_ReadOnly.png,evidence/A4/A4_13_Ravi_ORD1005_ReadOnly.png,As Ravi: ORD-1005 is read-only (no Edit),guided,Pending
+A5_01,A5,A5_01_Record_Types.png,evidence/A5/A5_01_Record_Types.png,Order record types Standard Order and Bulk Order,auto,Captured
+A5_02,A5,A5_02_Page_Layouts.png,evidence/A5/A5_02_Page_Layouts.png,Page layouts Order - Standard Layout and Order - Bulk Layout,auto,Captured
+A5_03,A5,A5_03_Compact_Layout.png,evidence/A5/A5_03_Compact_Layout.png,Compact layout Order_Compact_Layout,auto,Captured
+A5_04,A5,A5_04_Custom_Tabs.png,evidence/A5/A5_04_Custom_Tabs.png,"Custom tabs for Product, Order and Order Item",auto,Captured
+A5_05,A5,A5_05_New_Bulk_Order_Form.png,evidence/A5/A5_05_New_Bulk_Order_Form.png,New Bulk Order: Status shows 4 values (no Cancelled) and Bulk Handling section,guided,Captured
+A5_06,A5,A5_06_New_Standard_Order_Form.png,evidence/A5/A5_06_New_Standard_Order_Form.png,"New Standard Order: Status shows 5 values, no Bulk Handling",guided,Captured
+A5_07,A5,A5_07_Highlights_Panel.png,evidence/A5/A5_07_Highlights_Panel.png,"Highlights panel (compact layout) on ORD-1001: Order Number, Account, Status, Net Amount, Priority",auto,Captured
+A6_01,A6,A6_01_Flows_List.png,evidence/A6/A6_01_Flows_List.png,"Active flows: Create Follow-up Task, Order - Submitted Follow-up, Cancel Order",auto,Captured
+A6_02,A6,A6_02_Submitted_Followup_Flow.png,evidence/A6/A6_02_Submitted_Followup_Flow.png,Order - Submitted Follow-up record-triggered flow in Flow Builder,guided,Captured
+A6_03,A6,A6_03_Create_Followup_Task_Flow.png,evidence/A6/A6_03_Create_Followup_Task_Flow.png,Create Follow-up Task auto-launched subflow,guided,Captured
+A6_04,A6,A6_04_Approval_Process.png,evidence/A6/A6_04_Approval_Process.png,"High Value Order Approval: entry criteria, approver, final approval/rejection actions",guided,Captured
+A6_05,A6,A6_05_Cancel_Order_Required_Reason.png,evidence/A6/A6_05_Cancel_Order_Required_Reason.png,"Cancel Order screen flow on ORD-1005: reason required, flow does not continue",guided,Captured
+A7_01,A7,A7_01_Apex_Triggers.png,evidence/A7/A7_01_Apex_Triggers.png,OrderTrigger (after update on Order__c),auto,Captured
+A7_02,A7,A7_02_OrderTriggerHandler.png,evidence/A7/A7_02_OrderTriggerHandler.png,OrderTriggerHandler: bulkified handleShipped with running stock map,auto,Captured
+A7_03,A7,A7_03_InsufficientStockException.png,evidence/A7/A7_03_InsufficientStockException.png,InsufficientStockException custom exception,auto,Captured
+A8_01,A8,A8_01_Apex_Test_Execution.png,evidence/A8/A8_01_Apex_Test_Execution.png,Apex Test Execution history: OrderTriggerTest and OrderSummaryControllerTest passed,auto,Captured
+A8_02,A8,A8_02_Apex_Classes_Coverage.png,evidence/A8/A8_02_Apex_Classes_Coverage.png,Apex Classes list with code coverage,guided,Captured
+A9_01,A9,A9_01_SOQL_HighValue.png,evidence/A9/A9_01_SOQL_HighValue.png,"Developer Console: Net Amount >= 100,000 returns ORD-1001 and ORD-1003",guided,Captured
+A9_02,A9,A9_02_SOQL_Parent_Child.png,evidence/A9/A9_02_SOQL_Parent_Child.png,Parent-to-child query: Accounts with their orders,guided,Captured
+A9_03,A9,A9_03_SOQL_Child_Parent.png,evidence/A9/A9_03_SOQL_Child_Parent.png,Child-to-parent: items of ORD-1005,guided,Captured
+A9_04,A9,A9_04_SOQL_Aggregate.png,evidence/A9/A9_04_SOQL_Aggregate.png,Aggregate by Status,guided,Captured
+A9_05,A9,A9_05_SOSL_Nova.png,evidence/A9/A9_05_SOSL_Nova.png,SOSL search for Nova,guided,Captured
+A10_01,A10,A10_01_High_Value_Orders_Report.png,evidence/A10/A10_01_High_Value_Orders_Report.png,Tabular report High Value Orders: ORD-1001 and ORD-1003,auto,Captured
+A10_02,A10,A10_02_Orders_by_Status_Report.png,evidence/A10/A10_02_Orders_by_Status_Report.png,Summary report Orders by Status with donut chart,auto,Captured
+A10_03,A10,A10_03_Industry_by_Status_Matrix.png,evidence/A10/A10_03_Industry_by_Status_Matrix.png,Matrix report Industry by Status,auto,Captured
+A10_04,A10,A10_04_Active_Orders_by_Status.png,evidence/A10/A10_04_Active_Orders_by_Status.png,Dashboard source report Active Orders by Status (Cancelled excluded),auto,Captured
+A10_05,A10,A10_05_Active_Revenue_by_Customer.png,evidence/A10/A10_05_Active_Revenue_by_Customer.png,Dashboard source report Active Revenue by Customer,auto,Captured
+A10_06,A10,A10_06_Sales_Overview_Dashboard.png,evidence/A10/A10_06_Sales_Overview_Dashboard.png,"QuickDeal Sales Overview dynamic dashboard: metric 403,550, donut, bar, table",auto,Captured
+A10_07,A10,A10_07_Campaign_Nov_Tech_Refresh.png,evidence/A10/A10_07_Campaign_Nov_Tech_Refresh.png,Campaign Nov Tech Refresh with member Kavya Rao,auto,Captured
+A10_08,A10,A10_08_Opportunity_650000.png,evidence/A10/A10_08_Opportunity_650000.png,"Opportunity Zenith Logistics - Laptop Refresh: 650,000, Prospecting, 10 x Laptop Pro 14",auto,Captured
+A11_01,A11,A11_01_ORD1001_LWC.png,evidence/A11/A11_01_ORD1001_LWC.png,"ORD-1001: orderSummary card (High Value, Items 2, Gross 134,000, Net 127,300) and items table",auto,Captured
+A11_02,A11,A11_02_ORD1002_CancelReason_Hidden.png,evidence/A11/A11_02_ORD1002_CancelReason_Hidden.png,"ORD-1002: Standard, Net 43,000; Cancel Reason hidden (Dynamic Forms)",auto,Captured
+A11_03,A11,A11_03_ORD1004_CancelReason_Visible.png,evidence/A11/A11_03_ORD1004_CancelReason_Visible.png,ORD-1004: Cancel Reason visible - Customer postponed purchase,auto,Captured
+A11_04,A11,A11_04_Lightning_Pages_List.png,evidence/A11/A11_04_Lightning_Pages_List.png,Lightning pages: Order Record Page (activation),auto,Captured
+A11_05,A11,A11_05_LWC_Bundle.png,evidence/A11/A11_05_LWC_Bundle.png,Lightning Components: orderSummary,auto,Captured
+A12_01,A12,A12_01_Deployment_Status.png,evidence/A12/A12_01_Deployment_Status.png,Setup > Deployment Status: CLI deployments and validations (incl. 0AfgK00000fDVXqSAO),auto,Captured

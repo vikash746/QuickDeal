@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Discount_Range</fullName>
+    <active>true</active>
+    <description>Enforces Business Rule R3: discount percentage must be between 0 and 30.</description>
+    <errorConditionFormula>AND(NOT(ISBLANK(Discount_Percent__c)), OR(Discount_Percent__c &lt; 0, Discount_Percent__c &gt; 30))</errorConditionFormula>
+    <errorDisplayField>Discount_Percent__c</errorDisplayField>
+    <errorMessage>Discount must be between 0 and 30 percent.</errorMessage>
+</ValidationRule>

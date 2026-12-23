@@ -1,0 +1,49 @@
+# A2_CLI - Record counts and control totals after the data load
+# Captured: 2026-12-21 15:36:23 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT COUNT(Id) accounts FROM Account WHERE Customer_Code__c IN ('C001','C002','C003','C004')";
+sf data query --target-org 'QuickDeal' --query "SELECT COUNT(Id) products FROM Product__c WHERE Product_Code__c LIKE 'P00%'";
+sf data query --target-org 'QuickDeal' --query "SELECT COUNT(Id) orders, SUM(Total_Amount__c) gross FROM Order__c WHERE Name IN ('ORD-1001','ORD-1002','ORD-1003','ORD-1004','ORD-1005','ORD-1006')";
+sf data query --target-org 'QuickDeal' --query "SELECT SUM(Net_Amount__c) netNonCancelled, COUNT(Id) orders FROM Order__c WHERE Name IN ('ORD-1001','ORD-1002','ORD-1003','ORD-1004','ORD-1005','ORD-1006') AND Status__c != 'Cancelled'";
+sf data query --target-org 'QuickDeal' --query "SELECT COUNT(Id) items, SUM(Quantity__c) units FROM Order_Item__c WHERE Order__r.Name IN ('ORD-1001','ORD-1002','ORD-1003','ORD-1004','ORD-1005','ORD-1006')"
+
+Querying Data... done
+┌──────────┐
+│ ACCOUNTS │
+├──────────┤
+│ 4        │
+└──────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌──────────┐
+│ PRODUCTS │
+├──────────┤
+│ 6        │
+└──────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌────────┬────────┐
+│ ORDERS │ GROSS  │
+├────────┼────────┤
+│ 6      │ 484500 │
+└────────┴────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌─────────────────┬────────┐
+│ NETNONCANCELLED │ ORDERS │
+├─────────────────┼────────┤
+│ 403550          │ 5      │
+└─────────────────┴────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌───────┬───────┐
+│ ITEMS │ UNITS │
+├───────┼───────┤
+│ 11    │ 66    │
+└───────┴───────┘
+
+Total number of records retrieved: 1.

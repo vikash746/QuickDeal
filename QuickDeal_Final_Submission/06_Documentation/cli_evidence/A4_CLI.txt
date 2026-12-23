@@ -1,0 +1,35 @@
+# A4_CLI - Users, roles, permission set group assignments and ORD-1005 manual share
+# Captured: 2026-12-21 15:36:52 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT Name, UserRole.Name, Profile.Name, IsActive FROM User WHERE LastName IN ('Nair','Rao','Kumar') AND UserRole.Name != null ORDER BY Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Assignee.Name, PermissionSet.Name, PermissionSetGroup.DeveloperName FROM PermissionSetAssignment WHERE Assignee.LastName IN ('Nair','Rao','Kumar') AND PermissionSet.IsOwnedByProfile = false ORDER BY Assignee.Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Parent.Name, UserOrGroup.Name, AccessLevel, RowCause FROM Order__Share WHERE Parent.Name = 'ORD-1005' AND RowCause = 'Manual'"
+
+Querying Data... done
+┌─────────────┬───────────────┬──────────────────────────────┬──────────┐
+│ NAME        │ USERROLE.NAME │ PROFILE.NAME                 │ ISACTIVE │
+├─────────────┼───────────────┼──────────────────────────────┼──────────┤
+│ Karthik Rao │ Sales Manager │ Minimum Access - Salesforce  │ true     │
+│ Meera Nair  │ Sales Rep     │ Minimum Access - Salesforce  │ true     │
+│ Ravi Kumar  │ Warehouse     │ QuickDeal_Warehouse_Baseline │ true     │
+└─────────────┴───────────────┴──────────────────────────────┴──────────┘
+
+Total number of records retrieved: 3.
+Querying Data... done
+┌───────────────┬──────────────────────────┬──────────────────────────────────┐
+│ ASSIGNEE.NAME │ PERMISSIONSET.NAME       │ PERMISSIONSETGROUP.DEVELOPERNAME │
+├───────────────┼──────────────────────────┼──────────────────────────────────┤
+│ Karthik Rao   │ Sales_Manager_Access     │ Sales_Manager_Access             │
+│ Meera Nair    │ Sales_Team               │ Sales_Team                       │
+│ Ravi Kumar    │ Order_Warehouse_ReadOnly │                                  │
+└───────────────┴──────────────────────────┴──────────────────────────────────┘
+
+Total number of records retrieved: 3.
+Querying Data... done
+┌─────────────┬──────────────────┬─────────────┬──────────┐
+│ PARENT.NAME │ USERORGROUP.NAME │ ACCESSLEVEL │ ROWCAUSE │
+├─────────────┼──────────────────┼─────────────┼──────────┤
+│ ORD-1005    │ Ravi Kumar       │ Read        │ Manual   │
+└─────────────┴──────────────────┴─────────────┴──────────┘
+
+Total number of records retrieved: 1.

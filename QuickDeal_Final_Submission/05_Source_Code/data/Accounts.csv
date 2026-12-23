@@ -1,0 +1,5 @@
+Customer_Code__c,Name,Industry,BillingCity,Email
+C001,Apex Solutions,IT Services,Chennai,accounts@apex.example
+C002,BrightEdge Retail,Retail,Bengaluru,accounts@brightedge.example
+C003,Nova Healthcare,Healthcare,Coimbatore,accounts@novahealth.example
+C004,Orion Education,Education,Hyderabad,accounts@orion-edu.example

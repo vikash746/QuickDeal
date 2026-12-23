@@ -1,0 +1,53 @@
+# A10_CLI - Reports, dashboard, opportunity and campaign member
+# Captured: 2026-12-21 15:37:44 IST | Org alias: QuickDeal | read-only
+$ bash -c 
+sf data query --target-org 'QuickDeal' --query "SELECT Name, Format FROM Report WHERE FolderName = 'QuickDeal Reports' ORDER BY Name";
+sf data query --target-org 'QuickDeal' --query "SELECT Title, Type FROM Dashboard WHERE DeveloperName = 'QuickDeal_Sales_Overview'";
+sf data query --target-org 'QuickDeal' --query "SELECT Name, Amount, StageName, Account.Name FROM Opportunity WHERE Name = 'Zenith Logistics - Laptop Refresh'";
+sf data query --target-org 'QuickDeal' --query "SELECT Product2.Name, Quantity, UnitPrice, TotalPrice FROM OpportunityLineItem WHERE Opportunity.Name = 'Zenith Logistics - Laptop Refresh'";
+sf data query --target-org 'QuickDeal' --query "SELECT Campaign.Name, Campaign.IsActive, Contact.Name, Status FROM CampaignMember WHERE Campaign.Name = 'Nov Tech Refresh'"
+
+Querying Data... done
+┌────────────────────────────┬─────────┐
+│ NAME                       │ FORMAT  │
+├────────────────────────────┼─────────┤
+│ Active Orders by Status    │ Summary │
+│ Active Revenue by Customer │ Summary │
+│ High Value Orders          │ Tabular │
+│ Industry by Status         │ Matrix  │
+│ Orders by Status           │ Summary │
+└────────────────────────────┴─────────┘
+
+Total number of records retrieved: 5.
+Querying Data... done
+┌──────────────────────────┬──────────────┐
+│ TITLE                    │ TYPE         │
+├──────────────────────────┼──────────────┤
+│ QuickDeal Sales Overview │ LoggedInUser │
+└──────────────────────────┴──────────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌───────────────────────────────────┬────────┬─────────────┬──────────────────┐
+│ NAME                              │ AMOUNT │ STAGENAME   │ ACCOUNT.NAME     │
+├───────────────────────────────────┼────────┼─────────────┼──────────────────┤
+│ Zenith Logistics - Laptop Refresh │ 650000 │ Prospecting │ Zenith Logistics │
+└───────────────────────────────────┴────────┴─────────────┴──────────────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌───────────────┬──────────┬───────────┬────────────┐
+│ PRODUCT2.NAME │ QUANTITY │ UNITPRICE │ TOTALPRICE │
+├───────────────┼──────────┼───────────┼────────────┤
+│ Laptop Pro 14 │ 10       │ 65000     │ 650000     │
+└───────────────┴──────────┴───────────┴────────────┘
+
+Total number of records retrieved: 1.
+Querying Data... done
+┌──────────────────┬───────────────────┬──────────────┬────────┐
+│ CAMPAIGN.NAME    │ CAMPAIGN.ISACTIVE │ CONTACT.NAME │ STATUS │
+├──────────────────┼───────────────────┼──────────────┼────────┤
+│ Nov Tech Refresh │ true              │ Kavya Rao    │ Sent   │
+└──────────────────┴───────────────────┴──────────────┴────────┘
+
+Total number of records retrieved: 1.
